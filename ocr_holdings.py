@@ -268,6 +268,16 @@ def row_rules(img, text_h=30):
     return [(x0, x1, poly, find(i)) for i, (x0, x1, poly) in enumerate(out)]
 
 
+def number_crop(gray, rules, box):
+    """The image the number reader sees for a box: padded, table rules whitened."""
+    x0, y0, x1, y1 = box
+    p = max(2, (y1 - y0) // 5)
+    ya, yb, xa, xb = max(0, y0 - p), y1 + p, max(0, x0 - 3), x1 + 3
+    c = gray[ya:yb, xa:xb].copy()
+    c[rules[ya:yb, xa:xb] > 0] = 255                     # table rules beside the digits read as 1 or 9
+    return c
+
+
 def read_numbers(pages, images):
     from ocr_digits import NumberReader
     reader = NumberReader()
@@ -281,14 +291,7 @@ def read_numbers(pages, images):
         nums = [it for it in page["items"] if is_numeric(it["text"]) or (
             len(it["text"]) <= 14 and not re.search(r"[ऀ-ॣ॰-ॿ]", it["text"]))]
         nums = merge_fragments(page, nums)
-        crops = []
-        for it in nums:
-            x0, y0, x1, y1 = it["box"]
-            p = max(2, (y1 - y0) // 5)
-            ya, yb, xa, xb = max(0, y0 - p), y1 + p, max(0, x0 - 3), x1 + 3
-            c = gray[ya:yb, xa:xb].copy()
-            c[rules[ya:yb, xa:xb] > 0] = 255             # table rules beside the digits read as 1 or 9
-            crops.append(c)
+        crops = [number_crop(gray, rules, it["box"]) for it in nums]
         found = recover_missed(page, gray, rules, reader, hs[len(hs) // 2])
         read = []
         for it, c, (best, conf, alts) in zip(nums, crops, reader.read(crops)):
@@ -1191,6 +1194,229 @@ def image_report(path):
         return sum(len(pg.get_text("words")) for pg in doc) <= 200
 
 
+# ----------------------------------------------------------------------------- corrections
+# The funda API is the reference. corrections/<month>.csv lists, per fund, how the raw OCR
+# rows differ from it; ocr_holdings.py applies the file on every run so fixes survive re-runs.
+
+CORRECTIONS = E.ROOT / "corrections"
+CORR_FIELDS = ["fund", "action", "row_symbol", "symbol", "company", "sector", "units", "value",
+               "ocr_units", "ocr_value"]
+
+
+def api_for(sym, month_dir, session=None):
+    """The fund's API holdings for the month (cached under reports/api), or None."""
+    import requests
+    import reconcile_holdings as R
+    if session is None:
+        session = requests.Session()
+        session.headers["User-Agent"] = R.UA
+    try:
+        data = R.fetch(sym, month_dir, False, session)
+    except Exception as e:                       # 404: the API doesn't cover this fund
+        print(f"{sym:<9} no API data ({str(e)[:60]})")
+        return None
+    return R.api_holdings(data, month_dir[:7])
+
+
+def symbol_info():
+    """symbol -> (english, sector) from the ground truth and company_names.csv."""
+    out = {}
+    for eng, sym, sec in E.load_names().values():
+        if sym and (sym not in out or (sec and not out[sym][1])):
+            out[sym] = (eng, sec)
+    return out
+
+
+def make_corrections(fund, rows, api):
+    """Actions that turn the raw OCR rows into the API's holdings (debentures aside)."""
+    ours = collections.defaultdict(list)
+    for r in rows:
+        if r["sector"] != "Debentures" and r["symbol"]:
+            ours[r["symbol"]].append(r)
+    def tot(rs):
+        return sum(r["units"] or 0 for r in rs), sum(r["value"] or 0 for r in rs)
+    info = symbol_info()
+    out = []
+    def entry(action, row_sym, sym, q=None, a=None, company="", sector="", rs=()):
+        u, v = tot(rs) if rs else (None, None)
+        out.append(dict(fund=fund, action=action, row_symbol=row_sym, symbol=sym, company=company,
+                        sector=sector, units=q, value=a, ocr_units=u, ocr_value=v))
+    for sym in sorted(set(ours) & set(api)):
+        q, a, comp = api[sym]
+        u, v = tot(ours[sym])
+        if abs(u - q) >= 0.5 or abs(v - a) > 2:
+            entry("fix", sym, sym, q, a, comp, rs=ours[sym])
+    only_ours = [s for s in ours if s not in api]
+    only_api = [s for s in api if s not in ours]
+    for s in list(only_ours):                       # a misread name: same numbers, other symbol
+        u, v = tot(ours[s])
+        hit = next((a for a in only_api if abs(api[a][0] - u) < 0.5), None) or \
+              next((a for a in only_api if abs(api[a][1] - v) <= 2), None)
+        if hit:
+            q, a, comp = api[hit]
+            entry("relabel", s, hit, q, a, comp, info.get(hit, ("", ""))[1], ours[s])
+            only_ours.remove(s)
+            only_api.remove(hit)
+    for a_sym in sorted(only_api):
+        q, a, comp = api[a_sym]
+        entry("add", "", a_sym, q, a, comp, info.get(a_sym, ("", ""))[1])
+    for s in sorted(only_ours):
+        entry("drop", s, "", rs=ours[s])
+    return out
+
+
+def load_corrections(month_dir):
+    p = CORRECTIONS / f"{month_dir}.csv"
+    out = collections.defaultdict(list)
+    if p.exists():
+        import csv
+        with p.open(encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                for k in ("units", "value", "ocr_units", "ocr_value"):
+                    r[k] = float(r[k]) if r.get(k) not in (None, "") else None
+                out[r["fund"]].append(r)
+    return out
+
+
+def save_corrections(month_dir, by_fund):
+    import csv
+    CORRECTIONS.mkdir(exist_ok=True)
+    p = CORRECTIONS / f"{month_dir}.csv"
+    with p.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=CORR_FIELDS)
+        w.writeheader()
+        for fund in sorted(by_fund):
+            for e in by_fund[fund]:
+                w.writerow({k: ("" if e.get(k) is None else e[k]) for k in CORR_FIELDS})
+    return p
+
+
+def apply_corrections(rows, checks, corr):
+    """Apply one fund's corrections in place; returns how many were applied."""
+    info = symbol_info()
+    n = 0
+    def num(x):
+        return f"{x:,.2f}".rstrip("0").rstrip(".") if x is not None else "-"
+    for c in corr:
+        act = c["action"]
+        if act in ("fix", "relabel", "drop"):
+            hit = [r for r in rows if r["symbol"] == c["row_symbol"] and r["sector"] != "Debentures"]
+            if not hit:
+                continue                                   # the OCR no longer reads that row
+            for r in hit[1:]:
+                rows.remove(r)
+            r = hit[0]
+            if act == "drop":
+                rows.remove(r)
+                n += 1
+                continue
+            r["check"] = (f"corrected from API (OCR read {num(r['units'])} units, {num(r['value'])}"
+                          + (f", as {r['symbol']}" if act == "relabel" else "") + ")")
+            r["units"], r["value"] = c["units"], c["value"]
+            if act == "relabel":
+                eng, sec = info.get(c["symbol"], (c["company"], c["sector"]))
+                r.update(symbol=c["symbol"], english=eng or c["company"], gt_sector=sec or c["sector"])
+            n += 1
+        elif act == "add" and not any(r["symbol"] == c["symbol"] for r in rows):
+            eng, sec = info.get(c["symbol"], (c["company"], c["sector"]))
+            sec = sec or c["sector"] or "Others"
+            r = dict(sector=sec, inferred=False, name_np="", units=c["units"], value=c["value"],
+                     english=eng or c["company"], symbol=c["symbol"], gt_sector=sec,
+                     check="added from API (the OCR missed this row)", _section=0)
+            at = max((i for i, x in enumerate(rows) if x["sector"] == sec), default=len(rows) - 1)
+            rows.insert(at + 1, r)
+            for ch in checks:
+                if ch["sector"] in (sec, "GRAND TOTAL") and "_rows" in ch:
+                    ch["_rows"].append(r)
+            n += 1
+    alive = {id(r) for r in rows}
+    for ch in checks:                                   # totals over the corrected rows
+        if "_rows" not in ch:
+            continue
+        ch["_rows"] = [r for r in ch["_rows"] if id(r) in alive]
+        ch["rows"] = len(ch["_rows"])
+        ch["parsed"] = sum(r["value"] or 0 for r in ch["_rows"])
+        if ch.get("printed") is not None:
+            ch["ok"] = abs(ch["printed"] - ch["parsed"]) <= 2
+    return n
+
+
+# ----------------------------------------------------------------------------- harvest
+# Training data for the number reader from the scanned reports themselves: each matched row's
+# units and value crops, labelled with the API's numbers written the way the report prints them.
+
+HOLDOUT = ("NICGF2", "HLICF", "RSY", "CSY", "LUK", "NSY")     # never trained on: honest test set
+
+
+def printed_label(reading, true):
+    """The API number written like the OCR reading: same decimals, same comma style."""
+    norm = normalize(reading)
+    m = re.search(r"\.(\d+)$", norm)
+    d = len(m.group(1)) if m else 0
+    if d == 0 and abs(true - round(true)) > 0.004:
+        return None                               # printed with decimals the reading lost: unsure
+    s = f"{true:.{d}f}"
+    whole, _, frac = s.partition(".")
+    if re.search(r"\d,\d\d,\d{3}", norm):           # lakh grouping: 12,34,567
+        head, tail = whole[:-3], whole[-3:]
+        groups = [head[max(0, i - 2):i] for i in range(len(head), 0, -2)][::-1]
+        whole = ",".join(groups + [tail]) if head else tail
+    else:
+        whole = f"{int(whole):,}"
+    return whole + ("." + frac if frac else "")
+
+
+def harvest(month_dir, syms):
+    from rapidfuzz.distance import Levenshtein
+    imgs_out, labels, funds, wrong = [], [], [], 0
+    for sym in syms:
+        files = list((E.REPORTS / month_dir).glob(f"{sym}.*"))
+        if not files or not image_report(files[0]):
+            continue
+        api = api_for(sym, month_dir)
+        if not api:
+            continue
+        pages = ocr_report(files[0], month_dir, sym)
+        images = page_images(files[0])
+        read_numbers(pages, images)
+        rows, _ = parse(pages, ref_prices())
+        count = collections.Counter(r["symbol"] for r in rows)
+        it_page = {}
+        for k, page in enumerate(pages):
+            for it in page["items"]:
+                it_page[id(it)] = k
+        grays = [cv2.cvtColor(im, cv2.COLOR_BGR2GRAY) for im in images]
+        vr = [vertical_rules(g) for g in grays]
+        n = 0
+        for r in rows:
+            if r["sector"] == "Debentures" or count[r["symbol"]] != 1 or r["symbol"] not in api:
+                continue
+            q, a, _ = api[r["symbol"]]
+            cells = []
+            for it, true in ((r.get("_units_it"), q), (r.get("_value_it"), a)):
+                if it and "num" in it and id(it) in it_page:
+                    cells.append((it, printed_label(it["num"], true), normalize(it["num"])))
+            # one cell read exactly right: the row is aligned, so its other cell is the right crop
+            aligned = any(lab == norm for _, lab, norm in cells) and len(cells) == 2
+            for it, lab, norm in cells:
+                limit = len(lab or "") if aligned else max(2, len(lab or "") // 4)
+                if not lab or Levenshtein.distance(lab, norm) > limit:
+                    continue                      # too far from what was read: maybe another cell
+                k = it_page[id(it)]
+                imgs_out.append(number_crop(grays[k], vr[k], it["box"]))
+                labels.append(lab)
+                funds.append(sym)
+                wrong += lab != norm
+                n += 1
+        print(f"{sym:<9} {n} crops", flush=True)
+    import ocr_digits as D
+    D.CACHE.mkdir(parents=True, exist_ok=True)
+    out = D.CACHE / "scan_crops.npz"
+    np.savez_compressed(out, imgs=np.array(imgs_out, dtype=object), labels=np.array(labels),
+                        funds=np.array(funds))
+    print(f"{len(labels)} crops ({wrong} the reader got wrong) from {len(set(funds))} funds -> {out}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--month")
@@ -1198,13 +1424,23 @@ def main():
     ap.add_argument("--reocr", action="store_true")
     ap.add_argument("-v", "--verbose", action="store_true")
     ap.add_argument("--dump", action="store_true", help="print row segments and stop")
+    ap.add_argument("--make-corrections", action="store_true",
+                    help="compare the raw OCR with the API and (re)write corrections/<month>.csv")
+    ap.add_argument("--no-corrections", action="store_true", help="write the raw OCR, uncorrected")
+    ap.add_argument("--harvest", action="store_true",
+                    help="save API-labelled number crops for fine-tuning the reader, then stop")
     args = ap.parse_args()
     months = sorted(p.name for p in E.REPORTS.iterdir() if p.is_dir() and re.match(r"\d{4}-\d{2}_", p.name))
     month_dir = args.month or months[-1]
     mdir = E.REPORTS / month_dir
     label = f"{month_dir.split('_')[1]} {month_dir[:4]}"
     syms = [s.strip().upper() for s in args.only.split(",")] if args.only else list(E.FUNDS)
+    if args.harvest:
+        harvest(month_dir, syms)
+        return
     ref = ref_prices()
+    corrections = load_corrections(month_dir)
+    made = 0
     for sym in syms:
         files = list(mdir.glob(f"{sym}.*"))
         if not files or not image_report(files[0]):
@@ -1220,19 +1456,32 @@ def main():
                           + "  ".join(n["num"] for n in s["nums"]))
             continue
         rows, checks = parse(pages, ref)
+        if args.make_corrections:
+            api = api_for(sym, month_dir)
+            if api:
+                corrections[sym] = make_corrections(sym, rows, api)
+                made += 1
+        applied = 0 if args.no_corrections else apply_corrections(rows, checks, corrections.get(sym, []))
         names = E.load_names()
         clean = [{k: v for k, v in r.items() if not k.startswith("_")} for r in rows]
         clean_checks = [{k: v for k, v in c.items() if not k.startswith("_")} for c in checks]
         fixed = sum(1 for c in checks if c.get("_note") and c["ok"])
-        src = f"{f.name} (OCR" + (f"; {fixed} printed total(s) read one digit off and matched" if fixed else "") + ")"
+        src = (f"{f.name} (OCR" + (f"; {fixed} printed total(s) read one digit off and matched" if fixed else "")
+               + (f"; {applied} row(s) corrected from the API, see corrections/{month_dir}.csv" if applied else "")
+               + ")")
         out = E.write_excel(sym, label, clean, clean_checks, src, names) if rows else None
-        print(f"{sym:<9} {len(rows)} rows, {E.verdict(checks)}" + (f" -> {Path(out).name}" if out else ""))
+        print(f"{sym:<9} {len(rows)} rows, {applied} corrected, {E.verdict(checks)}"
+              + (f" -> {Path(out).name}" if out else ""))
         if args.verbose:
             for c in checks:
                 print(f"    {str(c['ok']):<5} {c['sector'][:28]:<28} n={c['rows']:<3} parsed={c['parsed']:>16,.2f} "
                       f"printed={c['printed']}")
             for r in rows:
-                print(f"      {r['_match'][1]:<9} {r['_match'][3]:>5.0f} {r['name_np'][:40]:<40} {r['units']} {r['value']}")
+                m = r.get("_match") or ("", r["symbol"], "", 0)
+                print(f"      {m[1]:<9} {m[3]:>5.0f} {r['name_np'][:40]:<40} {r['units']} {r['value']}")
+    if args.make_corrections:
+        p = save_corrections(month_dir, corrections)
+        print(f"corrections for {made} fund(s) -> {p}")
 
 
 if __name__ == "__main__":

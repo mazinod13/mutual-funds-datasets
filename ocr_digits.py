@@ -9,6 +9,7 @@ both degraded to look like the scans: downscaling, blur, JPEG artefacts, waterma
 table rules at the edges, bold/thin strokes.
 
     python -X utf8 ocr_digits.py train          # builds ocr_models/number_crnn.pt
+    python -X utf8 ocr_digits.py finetune 3     # adapt it to scans (after ocr_holdings.py --harvest)
     python -X utf8 ocr_digits.py read img.png   # read one crop
 
     from ocr_digits import NumberReader
@@ -412,8 +413,88 @@ def beam(p, k=8, width=24):
     return ranked[:k]
 
 
+# ----------------------------------------------------------------------------- fine-tuning on scans
+
+def light(img, rng=random):
+    """Scan crops are already degraded: only jitter the margins and contrast a little."""
+    h, w = img.shape[:2]
+    t, b = rng.randint(0, max(1, h // 8)), rng.randint(0, max(1, h // 8))
+    l, r = rng.randint(0, 3), rng.randint(0, 3)
+    img = img[t:h - b or h, l:w - r or w]
+    img = img.astype(np.float32)
+    img = np.clip(128 + (img - 128) * rng.uniform(0.8, 1.2) + rng.uniform(-15, 15), 0, 255)
+    return img.astype(np.uint8)
+
+
+def finetune(epochs=3, batch=64, lr=5e-4, holdout=None, old_sample=15000, scan_weight=4):
+    """Continue training the current model on API-labelled scan crops (ocr_holdings.py --harvest),
+    mixed with part of the original data so it doesn't forget. Held-out funds are only scored."""
+    import shutil
+    import torch
+    import torch.nn.functional as F
+    from ocr_holdings import HOLDOUT
+    holdout = set(holdout or HOLDOUT)
+    d = np.load(CACHE / "scan_crops.npz", allow_pickle=True)
+    scans = list(zip(d["imgs"], d["labels"], d["funds"]))
+    test = [(i, l) for i, l, f in scans if f in holdout]
+    pool = [(i, l) for i, l, f in scans if f not in holdout]
+    random.seed(3)
+    random.shuffle(pool)
+    nval = max(100, len(pool) // 10)
+    val_scan, tr_scan = pool[:nval], pool[nval:]
+    old = build_dataset()
+    random.shuffle(old)
+    val_old = [(degrade(img), lab) for img, lab in old[:500]]
+    tr = [(i, l, "scan") for i, l in tr_scan] * scan_weight + [(i, l, "old") for i, l in old[500:500 + old_sample]]
+    print(f"scan crops: {len(tr_scan)} train, {len(val_scan)} val, {len(test)} held out "
+          f"({', '.join(sorted(holdout))}); {old_sample} original samples", flush=True)
+    model = make_model()
+    model.load_state_dict(torch.load(MODEL_PATH, map_location="cpu"))
+    backup = CACHE / "number_crnn_before_finetune.pt"
+    if not backup.exists():
+        shutil.copy(MODEL_PATH, backup)
+    def scores():
+        return evaluate(model, val_scan), evaluate(model, val_old), evaluate(model, test)
+    vs, vo, te = scores()
+    print(f"start      val scan {vs:.3f}  val original {vo:.3f}  held-out funds {te:.3f}", flush=True)
+    best = vs + 0.5 * vo
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
+    steps = max(1, epochs * (len(tr) // batch))
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=lr, total_steps=steps)
+    ctc = torch.nn.CTCLoss(blank=0, zero_infinity=True)
+    for ep in range(epochs):
+        model.train()
+        random.shuffle(tr)
+        tot = 0
+        for i in range(0, len(tr) - batch + 1, batch):
+            chunk = [(light(img) if kind == "scan" else degrade(img), lab) for img, lab, kind in tr[i:i + batch]]
+            x, widths = _batch(chunk)
+            logp = F.log_softmax(model(x), -1).permute(1, 0, 2)
+            T = logp.shape[0]
+            targets = torch.tensor([ALPHABET.index(c) + 1 for _, lab in chunk for c in lab])
+            tl = torch.tensor([len(lab) for _, lab in chunk])
+            il = torch.tensor([min(T, int(math.ceil(w / 4))) for w in widths])
+            loss = ctc(logp, targets, il, tl)
+            opt.zero_grad()
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 5)
+            opt.step()
+            sched.step()
+            tot += loss.item()
+        vs, vo, te = scores()
+        print(f"epoch {ep + 1}/{epochs}  loss {tot / max(1, len(tr) // batch):.3f}  val scan {vs:.3f}  "
+              f"val original {vo:.3f}  held-out funds {te:.3f}", flush=True)
+        if vs + 0.5 * vo > best:
+            best = vs + 0.5 * vo
+            torch.save(model.state_dict(), MODEL_PATH)
+            print(f"  saved -> {MODEL_PATH}", flush=True)
+    print(f"done; previous model kept at {backup}")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "train":
+    if len(sys.argv) > 1 and sys.argv[1] == "finetune":
+        finetune(epochs=int(sys.argv[2]) if len(sys.argv) > 2 else 3)
+    elif len(sys.argv) > 1 and sys.argv[1] == "train":
         init = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--init=")), None)
         train(epochs=int(sys.argv[2]) if len(sys.argv) > 2 else 30,
               force_data="--rebuild" in sys.argv, init=init)

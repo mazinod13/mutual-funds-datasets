@@ -6,6 +6,7 @@ Text PDFs use the Preeti font (needs conversion to Unicode). "image" = scanned, 
 Mirror = ShareSansar copy (the manager's own site doesn't have it yet).
 **Download all:** `python download_reports.py` (saves to `reports/<year>-<MM>_<Month>/`).
 **Holdings:** `python -X utf8 extract_holdings.py` (text PDFs), `python -X utf8 ocr_holdings.py` (images) → `holdings/`. **Reconcile:** `python -X utf8 reconcile_holdings.py` vs `funda.aurasrp.com.np/api/mutual-funds/<SYM>` → `holdings_monthly.by_month["2083-07"]` (qty, amount per symbol).
+**OCR fixes:** `ocr_holdings.py --make-corrections` writes `corrections/<month>.csv` from the API (applied on every run). Fine-tune: `ocr_holdings.py --harvest`, then `ocr_digits.py finetune 3`.
 
 ## Himalayan Capital
 - **API:** `flowvity.himalayancapital.com/adminapi/v1/public/mf-dividend?ticker=H8020&uploadType=MUTUAL_FUND_REPORT_H8020` (same platform as Prabhu)
