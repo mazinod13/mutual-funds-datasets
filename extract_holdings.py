@@ -676,6 +676,8 @@ def write_excel(sym, month_label, rows, checks, source, names):
                   + ([r.get("check", "")] if flagged else []))
         if flagged and r.get("check", "").startswith("CHECK"):
             ws.cell(ws.max_row, 9).fill = PatternFill("solid", fgColor="F8D7DA")
+        elif flagged and r.get("check", "").startswith(("corrected", "added")):
+            ws.cell(ws.max_row, 9).fill = PatternFill("solid", fgColor="FFF3CD")   # fixed from the API
     ws.append(["", "", "Total", "", "", None, round(sum(r["value"] or 0 for r in rows), 2), 100.0])
     for c in ws[ws.max_row]:
         c.font = Font(bold=True)
