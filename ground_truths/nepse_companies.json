@@ -1,0 +1,2853 @@
+{
+  "meta": {
+    "description": "Companies listed on Nepal Stock Exchange (NEPSE), by sector, with English and Nepali names.",
+    "as_of": "2026-12-09",
+    "source": "Symbols, English names and sectors: MeroLagani listed-company list (https://merolagani.com/CompanyList.aspx), cross-checked against ShareHub Nepal.",
+    "name_np_note": "Nepali names are Devanagari renderings of each company's English name; they are not taken from an official NEPSE source and should be checked against company filings where exact spelling matters.",
+    "excluded": "Corporate debentures, government bonds, promoter shares and preference/bond lines are not included.",
+    "company_count": 345,
+    "sector_count": 13
+  },
+  "sectors": [
+    {
+      "key": "commercial_banks",
+      "name_en": "Commercial Banks",
+      "name_np": "वाणिज्य बैंक",
+      "company_count": 19
+    },
+    {
+      "key": "development_banks",
+      "name_en": "Development Banks",
+      "name_np": "विकास बैंक",
+      "company_count": 16
+    },
+    {
+      "key": "finance",
+      "name_en": "Finance",
+      "name_np": "वित्त कम्पनी",
+      "company_count": 15
+    },
+    {
+      "key": "microfinance",
+      "name_en": "Microfinance",
+      "name_np": "लघुवित्त",
+      "company_count": 49
+    },
+    {
+      "key": "life_insurance",
+      "name_en": "Life Insurance",
+      "name_np": "जीवन बीमा",
+      "company_count": 14
+    },
+    {
+      "key": "non_life_insurance",
+      "name_en": "Non Life Insurance",
+      "name_np": "निर्जीवन बीमा",
+      "company_count": 13
+    },
+    {
+      "key": "hydropower",
+      "name_en": "Hydro Power",
+      "name_np": "जलविद्युत्",
+      "company_count": 112
+    },
+    {
+      "key": "manufacturing_and_processing",
+      "name_en": "Manufacturing And Processing",
+      "name_np": "उत्पादन तथा प्रशोधन",
+      "company_count": 18
+    },
+    {
+      "key": "hotels_and_tourism",
+      "name_en": "Hotels And Tourism",
+      "name_np": "होटल तथा पर्यटन",
+      "company_count": 8
+    },
+    {
+      "key": "trading",
+      "name_en": "Trading",
+      "name_np": "व्यापार",
+      "company_count": 3
+    },
+    {
+      "key": "investment",
+      "name_en": "Investment",
+      "name_np": "लगानी",
+      "company_count": 7
+    },
+    {
+      "key": "mutual_fund",
+      "name_en": "Mutual Fund",
+      "name_np": "म्युचुअल फन्ड",
+      "company_count": 62
+    },
+    {
+      "key": "others",
+      "name_en": "Others",
+      "name_np": "अन्य",
+      "company_count": 9
+    }
+  ],
+  "companies": [
+    {
+      "symbol": "ADBL",
+      "name_en": "Agriculture Development Bank Limited",
+      "name_np": "कृषि विकास बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "CZBIL",
+      "name_en": "Citizen Bank International Limited",
+      "name_np": "सिटिजन्स बैंक इन्टरनेशनल लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "EBL",
+      "name_en": "Everest Bank Limited",
+      "name_np": "एभरेष्ट बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "GBIME",
+      "name_en": "Global IME Bank Limited",
+      "name_np": "ग्लोबल आइएमई बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "HBL",
+      "name_en": "Himalayan Bank Limited",
+      "name_np": "हिमालयन बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "KBL",
+      "name_en": "Kumari Bank Limited",
+      "name_np": "कुमारी बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "MBL",
+      "name_en": "Machhapuchchhre Bank Limited",
+      "name_np": "माछापुच्छ्रे बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "NABIL",
+      "name_en": "Nabil Bank Limited",
+      "name_np": "नबिल बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "NBL",
+      "name_en": "Nepal Bank Limited",
+      "name_np": "नेपाल बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "NICA",
+      "name_en": "NIC Asia Bank Ltd.",
+      "name_np": "एनआईसी एशिया बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "NMB",
+      "name_en": "NMB Bank Limited",
+      "name_np": "एनएमबि बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "PCBL",
+      "name_en": "Prime Commercial Bank Ltd.",
+      "name_np": "प्राइम कमर्सियल बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "SANIMA",
+      "name_en": "Sanima Bank Limited",
+      "name_np": "सानिमा बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "SBI",
+      "name_en": "Nepal SBI Bank Limited",
+      "name_np": "नेपाल एसबिआई बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "SBL",
+      "name_en": "Siddhartha Bank Limited",
+      "name_np": "सिद्धार्थ बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "SCB",
+      "name_en": "Standard Chartered Bank Nepal Limited",
+      "name_np": "स्ट्यान्डर्ड चार्टर्ड बैंक नेपाल लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "PRVU",
+      "name_en": "Prabhu Bank Limited",
+      "name_np": "प्रभु बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "NIMB",
+      "name_en": "Nepal Investment Mega Bank Limited",
+      "name_np": "नेपाल इन्भेष्टमेन्ट मेगा बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "LSL",
+      "name_en": "Laxmi Sunrise Bank Limited",
+      "name_np": "लक्ष्मी सनराइज बैंक लिमिटेड",
+      "sector": "commercial_banks",
+      "sector_en": "Commercial Banks",
+      "sector_np": "वाणिज्य बैंक"
+    },
+    {
+      "symbol": "CORBL",
+      "name_en": "Corporate Development Bank Limited",
+      "name_np": "कर्पोरेट डेभलपमेन्ट बैंक लिमिटेड",
+      "sector": "development_banks",
+      "sector_en": "Development Banks",
+      "sector_np": "विकास बैंक"
+    },
+    {
+      "symbol": "EDBL",
+      "name_en": "Excel Development Bank Ltd.",
+      "name_np": "एक्सेल डेभलपमेन्ट बैंक लिमिटेड",
+      "sector": "development_banks",
+      "sector_en": "Development Banks",
+      "sector_np": "विकास बैंक"
+    },
+    {
+      "symbol": "GBBL",
+      "name_en": "Garima Bikas Bank Limited",
+      "name_np": "गरिमा विकास बैंक लिमिटेड",
+      "sector": "development_banks",
+      "sector_en": "Development Banks",
+      "sector_np": "विकास बैंक"
+    },
+    {
+      "symbol": "JBBL",
+      "name_en": "Jyoti Bikas Bank Limited",
+      "name_np": "ज्योति विकास बैंक लिमिटेड",
+      "sector": "development_banks",
+      "sector_en": "Development Banks",
+      "sector_np": "विकास बैंक"
+    },
+    {
+      "symbol": "MDB",
+      "name_en": "Miteri Development Bank Limited",
+      "name_np": "मितेरी डेभलपमेन्ट बैंक लिमिटेड",
+      "sector": "development_banks",
+      "sector_en": "Development Banks",
+      "sector_np": "विकास बैंक"
+    },
+    {
+      "symbol": "MNBBL",
+      "name_en": "Muktinath Bikas Bank Ltd.",
+      "name_np": "मुक्तिनाथ विकास बैंक लिमिटेड",
+      "sector": "development_banks",
+      "sector_en": "Development Banks",
+      "sector_np": "विकास बैंक"
+    },
+    {
+      "symbol": "NABBC",
+      "name_en": "Narayani Development Bank Limited",
+      "name_np": "नारायणी डेभलपमेन्ट बैंक लिमिटेड",
+      "sector": "development_banks",
+      "sector_en": "Development Banks",
+      "sector_np": "विकास बैंक"
+    },
+    {
+      "symbol": "SADBL",
+      "name_en": "Shangrila Development Bank Ltd.",
+      "name_np": "शाङ्ग्रिला डेभलपमेन्ट बैंक लिमिटेड",
+      "sector": "development_banks",
+      "sector_en": "Development Banks",
+      "sector_np": "विकास बैंक"
+    },
+    {
+      "symbol": "SHINE",
+      "name_en": "Shine Resunga Development Bank Ltd.",
+      "name_np": "साइन रेसुङ्गा डेभलपमेन्ट बैंक लिमिटेड",
+      "sector": "development_banks",
+      "sector_en": "Development Banks",
+      "sector_np": "विकास बैंक"
+    },
+    {
+      "symbol": "SINDU",
+      "name_en": "Sindhu Bikash Bank Ltd",
+      "name_np": "सिन्धु विकास बैंक लिमिटेड",
+      "sector": "development_banks",
+      "sector_en": "Development Banks",
+      "sector_np": "विकास बैंक"
+    },
+    {
+      "symbol": "GRDBL",
+      "name_en": "Green Development Bank Ltd.",
+      "name_np": "ग्रीन डेभलपमेन्ट बैंक लिमिटेड",
+      "sector": "development_banks",
+      "sector_en": "Development Banks",
+      "sector_np": "विकास बैंक"
+    },
+    {
+      "symbol": "SABBL",
+      "name_en": "Salapa Bikas Bank Limited",
+      "name_np": "सलपा विकास बैंक लिमिटेड",
+      "sector": "development_banks",
+      "sector_en": "Development Banks",
+      "sector_np": "विकास बैंक"
+    },
+    {
+      "symbol": "MLBL",
+      "name_en": "Mahalaxmi Bikas Bank Ltd.",
+      "name_np": "महालक्ष्मी विकास बैंक लिमिटेड",
+      "sector": "development_banks",
+      "sector_en": "Development Banks",
+      "sector_np": "विकास बैंक"
+    },
+    {
+      "symbol": "LBBL",
+      "name_en": "Lumbini Bikas Bank Ltd.",
+      "name_np": "लुम्बिनी विकास बैंक लिमिटेड",
+      "sector": "development_banks",
+      "sector_en": "Development Banks",
+      "sector_np": "विकास बैंक"
+    },
+    {
+      "symbol": "KSBBL",
+      "name_en": "Kamana Sewa Bikas Bank Limited",
+      "name_np": "कामना सेवा विकास बैंक लिमिटेड",
+      "sector": "development_banks",
+      "sector_en": "Development Banks",
+      "sector_np": "विकास बैंक"
+    },
+    {
+      "symbol": "SAPDBL",
+      "name_en": "Saptakoshi Development Bank Ltd",
+      "name_np": "सप्तकोशी डेभलपमेन्ट बैंक लिमिटेड",
+      "sector": "development_banks",
+      "sector_en": "Development Banks",
+      "sector_np": "विकास बैंक"
+    },
+    {
+      "symbol": "CFCL",
+      "name_en": "Central Finance Co. Ltd.",
+      "name_np": "सेन्ट्रल फाइनान्स कम्पनी लिमिटेड",
+      "sector": "finance",
+      "sector_en": "Finance",
+      "sector_np": "वित्त कम्पनी"
+    },
+    {
+      "symbol": "GFCL",
+      "name_en": "Goodwill Finance Co. Ltd.",
+      "name_np": "गुडविल फाइनान्स कम्पनी लिमिटेड",
+      "sector": "finance",
+      "sector_en": "Finance",
+      "sector_np": "वित्त कम्पनी"
+    },
+    {
+      "symbol": "GMFIL",
+      "name_en": "Guheshowori Merchant Bank & Finance Co. Ltd.",
+      "name_np": "गुह्येश्वरी मर्चेन्ट बैंकिङ एण्ड फाइनान्स कम्पनी लिमिटेड",
+      "sector": "finance",
+      "sector_en": "Finance",
+      "sector_np": "वित्त कम्पनी"
+    },
+    {
+      "symbol": "ICFC",
+      "name_en": "ICFC Finance Limited",
+      "name_np": "आइसीएफसी फाइनान्स लिमिटेड",
+      "sector": "finance",
+      "sector_en": "Finance",
+      "sector_np": "वित्त कम्पनी"
+    },
+    {
+      "symbol": "JFL",
+      "name_en": "Janaki Finance Ltd.",
+      "name_np": "जानकी फाइनान्स लिमिटेड",
+      "sector": "finance",
+      "sector_en": "Finance",
+      "sector_np": "वित्त कम्पनी"
+    },
+    {
+      "symbol": "MFIL",
+      "name_en": "Manjushree Finance Ltd.",
+      "name_np": "मञ्जुश्री फाइनान्स लिमिटेड",
+      "sector": "finance",
+      "sector_en": "Finance",
+      "sector_np": "वित्त कम्पनी"
+    },
+    {
+      "symbol": "MPFL",
+      "name_en": "Multipurpose Finance Company Limited",
+      "name_np": "मल्टिपर्पज फाइनान्स कम्पनी लिमिटेड",
+      "sector": "finance",
+      "sector_en": "Finance",
+      "sector_np": "वित्त कम्पनी"
+    },
+    {
+      "symbol": "NFS",
+      "name_en": "Nepal Finance Ltd.",
+      "name_np": "नेपाल फाइनान्स लिमिटेड",
+      "sector": "finance",
+      "sector_en": "Finance",
+      "sector_np": "वित्त कम्पनी"
+    },
+    {
+      "symbol": "PFL",
+      "name_en": "Pokhara Finance Ltd.",
+      "name_np": "पोखरा फाइनान्स लिमिटेड",
+      "sector": "finance",
+      "sector_en": "Finance",
+      "sector_np": "वित्त कम्पनी"
+    },
+    {
+      "symbol": "PROFL",
+      "name_en": "Progressive Finance Limited",
+      "name_np": "प्रोग्रेसिभ फाइनान्स लिमिटेड",
+      "sector": "finance",
+      "sector_en": "Finance",
+      "sector_np": "वित्त कम्पनी"
+    },
+    {
+      "symbol": "SIFC",
+      "name_en": "Shree Investment Finance Co. Ltd.",
+      "name_np": "श्री इन्भेष्टमेन्ट फाइनान्स कम्पनी लिमिटेड",
+      "sector": "finance",
+      "sector_en": "Finance",
+      "sector_np": "वित्त कम्पनी"
+    },
+    {
+      "symbol": "RLFL",
+      "name_en": "Reliance Finance Ltd.",
+      "name_np": "रिलायन्स फाइनान्स लिमिटेड",
+      "sector": "finance",
+      "sector_en": "Finance",
+      "sector_np": "वित्त कम्पनी"
+    },
+    {
+      "symbol": "GUFL",
+      "name_en": "Gurkhas Finance Ltd.",
+      "name_np": "गोर्खाज फाइनान्स लिमिटेड",
+      "sector": "finance",
+      "sector_en": "Finance",
+      "sector_np": "वित्त कम्पनी"
+    },
+    {
+      "symbol": "BFC",
+      "name_en": "Best Finance Company Ltd.",
+      "name_np": "बेस्ट फाइनान्स कम्पनी लिमिटेड",
+      "sector": "finance",
+      "sector_en": "Finance",
+      "sector_np": "वित्त कम्पनी"
+    },
+    {
+      "symbol": "SFCL",
+      "name_en": "Samriddhi Finance Company Limited",
+      "name_np": "समृद्धि फाइनान्स कम्पनी लिमिटेड",
+      "sector": "finance",
+      "sector_en": "Finance",
+      "sector_np": "वित्त कम्पनी"
+    },
+    {
+      "symbol": "OHL",
+      "name_en": "Oriental Hotels Limited",
+      "name_np": "ओरियन्टल होटल्स लिमिटेड",
+      "sector": "hotels_and_tourism",
+      "sector_en": "Hotels And Tourism",
+      "sector_np": "होटल तथा पर्यटन"
+    },
+    {
+      "symbol": "SHL",
+      "name_en": "Soaltee Hotel Limited",
+      "name_np": "सोल्टी होटल लिमिटेड",
+      "sector": "hotels_and_tourism",
+      "sector_en": "Hotels And Tourism",
+      "sector_np": "होटल तथा पर्यटन"
+    },
+    {
+      "symbol": "TRH",
+      "name_en": "Taragaon Regency Hotel Limited",
+      "name_np": "तारागाउँ रिजेन्सी होटल लिमिटेड",
+      "sector": "hotels_and_tourism",
+      "sector_en": "Hotels And Tourism",
+      "sector_np": "होटल तथा पर्यटन"
+    },
+    {
+      "symbol": "CGH",
+      "name_en": "Chandragiri Hills Limited",
+      "name_np": "चन्द्रागिरि हिल्स लिमिटेड",
+      "sector": "hotels_and_tourism",
+      "sector_en": "Hotels And Tourism",
+      "sector_np": "होटल तथा पर्यटन"
+    },
+    {
+      "symbol": "KDL",
+      "name_en": "Kalinchowk Darshan Limited",
+      "name_np": "कालिञ्चोक दर्शन लिमिटेड",
+      "sector": "hotels_and_tourism",
+      "sector_en": "Hotels And Tourism",
+      "sector_np": "होटल तथा पर्यटन"
+    },
+    {
+      "symbol": "CITY",
+      "name_en": "City Hotel Limited",
+      "name_np": "सिटी होटल लिमिटेड",
+      "sector": "hotels_and_tourism",
+      "sector_en": "Hotels And Tourism",
+      "sector_np": "होटल तथा पर्यटन"
+    },
+    {
+      "symbol": "BANDIPUR",
+      "name_en": "Bandipur Cablecar and Tourism Limited",
+      "name_np": "बन्दीपुर केबलकार एण्ड टुरिजम लिमिटेड",
+      "sector": "hotels_and_tourism",
+      "sector_en": "Hotels And Tourism",
+      "sector_np": "होटल तथा पर्यटन"
+    },
+    {
+      "symbol": "HFIN",
+      "name_en": "Hotel Forest Inn Limited",
+      "name_np": "होटल फरेस्ट इन लिमिटेड",
+      "sector": "hotels_and_tourism",
+      "sector_en": "Hotels And Tourism",
+      "sector_np": "होटल तथा पर्यटन"
+    },
+    {
+      "symbol": "AHPC",
+      "name_en": "Arun Valley Hydropower Development Co. Ltd.",
+      "name_np": "अरुण भ्याली हाइड्रोपावर डेभलपमेन्ट कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "BPCL",
+      "name_en": "Butwal Power Company Limited",
+      "name_np": "बुटवल पावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "CHCL",
+      "name_en": "Chilime Hydropower Company Limited",
+      "name_np": "चिलिमे जलविद्युत् कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "NHPC",
+      "name_en": "National Hydro Power Company Limited",
+      "name_np": "नेशनल हाइड्रो पावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SHPC",
+      "name_en": "Sanima Mai Hydropower Ltd.",
+      "name_np": "सानिमा माई हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "HURJA",
+      "name_en": "Himalaya Urja Bikas Company Limited",
+      "name_np": "हिमालय ऊर्जा विकास कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "AKPL",
+      "name_en": "Arun Kabeli Power Ltd.",
+      "name_np": "अरुण काबेली पावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "BARUN",
+      "name_en": "Barun Hydropower Co. Ltd.",
+      "name_np": "बरुण हाइड्रोपावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "API",
+      "name_en": "Api Power Company Ltd.",
+      "name_np": "अपि पावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "NGPL",
+      "name_en": "Ngadi Group Power Ltd.",
+      "name_np": "ङादी ग्रुप पावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MHL",
+      "name_en": "Mandakini Hydropower Limited",
+      "name_np": "मन्दाकिनी हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "NYADI",
+      "name_en": "Nyadi Hydropower Limited",
+      "name_np": "न्यादी हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SJCL",
+      "name_en": "Sanjen Jalavidhyut Company Limited",
+      "name_np": "सान्जेन जलविद्युत् कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "RHPL",
+      "name_en": "Rasuwagadhi Hydropower Company Limited",
+      "name_np": "रसुवागढी हाइड्रोपावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "UMHL",
+      "name_en": "United Modi Hydropower Ltd.",
+      "name_np": "युनाइटेड मोदी हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "DORDI",
+      "name_en": "Dordi Khola Jal Bidyut Company Limited",
+      "name_np": "दोर्दी खोला जलविद्युत् कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "PHCL",
+      "name_en": "Peoples Hydropower Company Limited",
+      "name_np": "पिपल्स हाइड्रोपावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "PPL",
+      "name_en": "People's Power Limited",
+      "name_np": "पिपल्स पावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "UPCL",
+      "name_en": "Universal Power Company Limited",
+      "name_np": "युनिभर्सल पावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SPL",
+      "name_en": "Shuvam Power Company Limited",
+      "name_np": "शुभम पावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SPDL",
+      "name_en": "Synergy Power Development Ltd.",
+      "name_np": "सिनर्जी पावर डेभलपमेन्ट लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MKJC",
+      "name_en": "Mailung Khola Jal Vidhyut Company Limited",
+      "name_np": "मैलुङ खोला जलविद्युत् कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SAHAS",
+      "name_en": "Sahas Urja Limited",
+      "name_np": "साहस ऊर्जा लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "KKHC",
+      "name_en": "Khanikhola Hydropower Co. Ltd.",
+      "name_np": "खानीखोला हाइड्रोपावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "HPPL",
+      "name_en": "Himalayan Power Partner Ltd.",
+      "name_np": "हिमालयन पावर पार्टनर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "DHPL",
+      "name_en": "Dibyashwori Hydropower Ltd.",
+      "name_np": "दिव्यश्वरी हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "BHPL",
+      "name_en": "Barahi Hydropower Public Limited",
+      "name_np": "बराही हाइड्रोपावर पब्लिक लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MHNL",
+      "name_en": "Mountain Hydro Nepal Limited",
+      "name_np": "माउन्टेन हाइड्रो नेपाल लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "CHL",
+      "name_en": "Chhyangdi Hydropower Ltd.",
+      "name_np": "छ्याङ्दी हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "USHL",
+      "name_en": "Upper Syange Hydropower Limited",
+      "name_np": "अपर स्याङ्गे हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SPHL",
+      "name_en": "Sayapatri Hydropower Limited",
+      "name_np": "सयपत्री हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "NHDL",
+      "name_en": "Nepal Hydro Developers Ltd.",
+      "name_np": "नेपाल हाइड्रो डेभलपर्स लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "RADHI",
+      "name_en": "Radhi Bidyut Company Ltd",
+      "name_np": "राधी विद्युत् कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "BNHC",
+      "name_en": "Buddhabhumi Nepal Hydropower Company Limited",
+      "name_np": "बुद्धभूमि नेपाल हाइड्रोपावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "RHGCL",
+      "name_en": "Rapti Hydro and General Construction Limited",
+      "name_np": "राप्ती हाइड्रो एण्ड जनरल कन्स्ट्रक्सन लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "KPCL",
+      "name_en": "Kalika Power Company Limited",
+      "name_np": "कालिका पावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "TAMOR",
+      "name_en": "Sanima Middle Tamor Hydropower Limited",
+      "name_np": "सानिमा मिडल तमोर हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "GHL",
+      "name_en": "Ghalemdi Hydro Limited",
+      "name_np": "घलेम्दी हाइड्रो लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "EHPL",
+      "name_en": "Eastern Hydropower Limited",
+      "name_np": "इस्टर्न हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MKHC",
+      "name_en": "Maya Khola Hydropower Company Limited",
+      "name_np": "मायाखोला हाइड्रोपावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "BEDC",
+      "name_en": "Bhugol Energy Development Company Limited",
+      "name_np": "भूगोल इनर्जी डेभलपमेन्ट कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "PMHPL",
+      "name_en": "Panchakanya Mai Hydropower Ltd",
+      "name_np": "पञ्चकन्या माई हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "KBSH",
+      "name_en": "Kutheli Bukhari Small Hydropower Limited",
+      "name_np": "कुथेली बुखारी स्मल हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MBJC",
+      "name_en": "Madhya Bhotekoshi Jalavidyut Company Limited",
+      "name_np": "मध्य भोटेकोशी जलविद्युत् कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "GLH",
+      "name_en": "Greenlife Hydropower Limited",
+      "name_np": "ग्रीनलाइफ हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "USHEC",
+      "name_en": "Upper Solu Hydro Electric Company Limited",
+      "name_np": "अपर सोलु हाइड्रो इलेक्ट्रिक कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "AKJCL",
+      "name_en": "Ankhu Khola Jalvidhyut Company Ltd",
+      "name_np": "आँखुखोला जलविद्युत् कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "LEC",
+      "name_en": "Liberty Energy Company Limited",
+      "name_np": "लिबर्टी इनर्जी कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "TPC",
+      "name_en": "Terhathum Power Company Limited",
+      "name_np": "तेह्रथुम पावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SHEL",
+      "name_en": "Singati Hydro Energy Limited",
+      "name_np": "सिँगटी हाइड्रो इनर्जी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "PPCL",
+      "name_en": "Panchthar Power Company Limited",
+      "name_np": "पाँचथर पावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "TSHL",
+      "name_en": "Three Star Hydropower Limited",
+      "name_np": "थ्री स्टार हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SSHL",
+      "name_en": "Shiva Shree Hydropower Limited",
+      "name_np": "शिवश्री हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "JOSHI",
+      "name_en": "Joshi Hydropower Development Company Ltd",
+      "name_np": "जोशी हाइड्रोपावर डेभलपमेन्ट कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "UPPER",
+      "name_en": "Upper Tamakoshi Hydropower Ltd",
+      "name_np": "अपर तामाकोशी हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "TVCL",
+      "name_en": "Trishuli Jal Vidhyut Company Limited",
+      "name_np": "त्रिशूली जलविद्युत् कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "UNHPL",
+      "name_en": "Union Hydropower Limited",
+      "name_np": "युनियन हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "BENH",
+      "name_en": "Beni Hydropower Project Ltd.",
+      "name_np": "बेनी हाइड्रोपावर प्रोजेक्ट लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SPC",
+      "name_en": "Samling Power Company Limited",
+      "name_np": "सामलिङ पावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SGHC",
+      "name_en": "Swet-Ganga Hydropower & Construction Limited",
+      "name_np": "श्वेतगंगा हाइड्रोपावर एण्ड कन्स्ट्रक्सन लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "AHL",
+      "name_en": "Asian Hydropower Limited",
+      "name_np": "एसियन हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "BHDC",
+      "name_en": "Bindyabasini Hydropower Development Company Limited",
+      "name_np": "विन्ध्यवासिनी हाइड्रोपावर डेभलपमेन्ट कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "HDHPC",
+      "name_en": "Himal Dolakha Hydropower Company Limited",
+      "name_np": "हिमाल दोलखा हाइड्रोपावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MHCL",
+      "name_en": "Molung Hydropower Company Limited",
+      "name_np": "मोलुङ हाइड्रोपावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SMH",
+      "name_en": "Super Mai Hydropower Limited",
+      "name_np": "सुपर माई हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "RFPL",
+      "name_en": "River Falls Power Limited",
+      "name_np": "रिभर फल्स पावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MEN",
+      "name_en": "Mountain Energy Nepal Limited",
+      "name_np": "माउन्टेन इनर्जी नेपाल लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "UHEWA",
+      "name_en": "Upper Hewakhola Hydropower Company Limited",
+      "name_np": "अपर हेवाखोला हाइड्रोपावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "HHL",
+      "name_en": "Himalayan Hydropower Limited",
+      "name_np": "हिमालयन हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "UMRH",
+      "name_en": "United IDI Mardi RB Hydropower Limited",
+      "name_np": "युनाइटेड आइडीआई मर्दी आरबी हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SIKLES",
+      "name_en": "Sikles Hydropower Limited",
+      "name_np": "सिक्लेस हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MEL",
+      "name_en": "Modi Energy Limited",
+      "name_np": "मोदी इनर्जी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "RURU",
+      "name_en": "Ru Ru Jalbidhyut Pariyojana Limited",
+      "name_np": "रुरु जलविद्युत् परियोजना लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MAKAR",
+      "name_en": "Makar Jitumaya Suri Hydropower Limited",
+      "name_np": "मकर जितुमाया सुरी हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "DHEL",
+      "name_en": "Daramkhola Hydro Energy Limited",
+      "name_np": "दरमखोला हाइड्रो इनर्जी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SMJC",
+      "name_en": "Sagarmatha Jalabidhyut Company Limited",
+      "name_np": "सगरमाथा जलविद्युत् कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MKHL",
+      "name_en": "Mai Khola Hydropower Limited",
+      "name_np": "माईखोला हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "CKHL",
+      "name_en": "Chirkhwa Hydropower Limited",
+      "name_np": "चिर्ख्वा हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MMKJL",
+      "name_en": "Mathillo Mailung Khola Jalvidhyut Limited",
+      "name_np": "माथिल्लो मैलुङ खोला जलविद्युत् लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "DOLTI",
+      "name_en": "Dolti Power Company Limited",
+      "name_np": "डोल्टी पावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "BHL",
+      "name_en": "Balephi Hydropower Limited",
+      "name_np": "बलेफी हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "GVL",
+      "name_en": "Green Ventures Limited",
+      "name_np": "ग्रीन भेन्चर्स लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MSHL",
+      "name_en": "Mid-Solu Hydropower Limited",
+      "name_np": "मिड-सोलु हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "BUNGAL",
+      "name_en": "Bungal Hydro Limited",
+      "name_np": "बुङ्गल हाइड्रो लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SGHL",
+      "name_en": "Sanigad Hydro Limited",
+      "name_np": "सानीगाड हाइड्रो लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "KAHL",
+      "name_en": "Kalanga Hydro Limited",
+      "name_np": "कालाङ्गा हाइड्रो लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "TPKHL",
+      "name_en": "Taksar Pikhuwa Khola Hydropower Limited",
+      "name_np": "टक्सार पिखुवा खोला हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "RIDI",
+      "name_en": "Ridi Power Company Limited",
+      "name_np": "रिडी पावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "HIMSTAR",
+      "name_en": "Him Star Urja Company Limited",
+      "name_np": "हिम स्टार ऊर्जा कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MEHL",
+      "name_en": "Manakamana Engineering Hydropower Limited",
+      "name_np": "मनकामना इन्जिनियरिङ हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "APHL",
+      "name_en": "Appolo Hydropower Limited",
+      "name_np": "अपोलो हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "IHL",
+      "name_en": "Ingwa Hydropower Limited",
+      "name_np": "इङ्वा हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SMHL",
+      "name_en": "Super Madi Hydropower Limited",
+      "name_np": "सुपर मादी हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MCHL",
+      "name_en": "Menchhiyam Hydropower Limited",
+      "name_np": "मेन्छियाम हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "KHPL",
+      "name_en": "Kalinchock Hydropower Limited",
+      "name_np": "कालिञ्चोक हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "BHCL",
+      "name_en": "Bikash Hydropower Company Limited",
+      "name_np": "विकास हाइड्रोपावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SANVI",
+      "name_en": "Sanvi Energy Limited",
+      "name_np": "सान्वी इनर्जी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "YMHL",
+      "name_en": "Yambaling Hydropower Limited",
+      "name_np": "याम्बलिङ हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "RAWA",
+      "name_en": "Rawa Energy Development Limited",
+      "name_np": "रावा इनर्जी डेभलपमेन्ट लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "ULHC",
+      "name_en": "Upper Lohore Khola Hydropower Company Limited",
+      "name_np": "अपर लोहोरे खोला हाइड्रोपावर कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "BGWT",
+      "name_en": "Bhagawati Hydropower Development Company Ltd.",
+      "name_np": "भगवती हाइड्रोपावर डेभलपमेन्ट कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MANDU",
+      "name_en": "Mandu Hydropower Ltd.",
+      "name_np": "मान्दु हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MABEL",
+      "name_en": "Mabilung Energy Limited",
+      "name_np": "माबिलुङ इनर्जी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SIPD",
+      "name_en": "Shikhar Power Development Limited",
+      "name_np": "शिखर पावर डेभलपमेन्ट लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SNORL",
+      "name_en": "Snow Rivers Limited",
+      "name_np": "स्नो रिभर्स लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "VLUCL",
+      "name_en": "Vision Lumbini Urja Company Limited",
+      "name_np": "भिजन लुम्बिनी ऊर्जा कम्पनी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SKHL",
+      "name_en": "Super Khudi Hydropower Limited",
+      "name_np": "सुपर खुदी हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "BJHL",
+      "name_en": "Bhujung Hydropower Limited",
+      "name_np": "भुजुङ हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SKHEL",
+      "name_en": "Suryakunda Hydro Electric Limited",
+      "name_np": "सूर्यकुण्ड हाइड्रो इलेक्ट्रिक लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "RLEL",
+      "name_en": "Ridge Line Energy Limited",
+      "name_np": "रिजलाइन इनर्जी लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "MEPDL",
+      "name_en": "Mount Everest Power Development Limited",
+      "name_np": "माउन्ट एभरेष्ट पावर डेभलपमेन्ट लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "SOHL",
+      "name_en": "Solu Hydropower Limited",
+      "name_np": "सोलु हाइड्रोपावर लिमिटेड",
+      "sector": "hydropower",
+      "sector_en": "Hydro Power",
+      "sector_np": "जलविद्युत्"
+    },
+    {
+      "symbol": "CIT",
+      "name_en": "Citizen Investment Trust",
+      "name_np": "नागरिक लगानी कोष",
+      "sector": "investment",
+      "sector_en": "Investment",
+      "sector_np": "लगानी"
+    },
+    {
+      "symbol": "HATHY",
+      "name_en": "Hathway Investment Nepal Limited",
+      "name_np": "हाथवे इन्भेष्टमेन्ट नेपाल लिमिटेड",
+      "sector": "investment",
+      "sector_en": "Investment",
+      "sector_np": "लगानी"
+    },
+    {
+      "symbol": "HIDCL",
+      "name_en": "Hydroelectricity Investment and Development Company Limited",
+      "name_np": "जलविद्युत् लगानी तथा विकास कम्पनी लिमिटेड",
+      "sector": "investment",
+      "sector_en": "Investment",
+      "sector_np": "लगानी"
+    },
+    {
+      "symbol": "NIFRA",
+      "name_en": "Nepal Infrastructure Bank Limited",
+      "name_np": "नेपाल इन्फ्रास्ट्रक्चर बैंक लिमिटेड",
+      "sector": "investment",
+      "sector_en": "Investment",
+      "sector_np": "लगानी"
+    },
+    {
+      "symbol": "ENL",
+      "name_en": "Emerging Nepal Limited",
+      "name_np": "इमर्जिङ नेपाल लिमिटेड",
+      "sector": "investment",
+      "sector_en": "Investment",
+      "sector_np": "लगानी"
+    },
+    {
+      "symbol": "NRN",
+      "name_en": "NRN Infrastructure and Development Limited",
+      "name_np": "एनआरएन इन्फ्रास्ट्रक्चर एण्ड डेभलपमेन्ट लिमिटेड",
+      "sector": "investment",
+      "sector_en": "Investment",
+      "sector_np": "लगानी"
+    },
+    {
+      "symbol": "CHDC",
+      "name_en": "CEDB Holdings Limited",
+      "name_np": "सीईडीबी होल्डिङ्स लिमिटेड",
+      "sector": "investment",
+      "sector_en": "Investment",
+      "sector_np": "लगानी"
+    },
+    {
+      "symbol": "ALICL",
+      "name_en": "Asian Life Insurance Co. Limited",
+      "name_np": "एशियन लाइफ इन्स्योरेन्स कम्पनी लिमिटेड",
+      "sector": "life_insurance",
+      "sector_en": "Life Insurance",
+      "sector_np": "जीवन बीमा"
+    },
+    {
+      "symbol": "LICN",
+      "name_en": "Life Insurance Co. Nepal",
+      "name_np": "लाइफ इन्स्योरेन्स कर्पोरेशन (नेपाल) लिमिटेड",
+      "sector": "life_insurance",
+      "sector_en": "Life Insurance",
+      "sector_np": "जीवन बीमा"
+    },
+    {
+      "symbol": "NLIC",
+      "name_en": "Nepal Life Insurance Co. Ltd.",
+      "name_np": "नेपाल लाइफ इन्स्योरेन्स कम्पनी लिमिटेड",
+      "sector": "life_insurance",
+      "sector_en": "Life Insurance",
+      "sector_np": "जीवन बीमा"
+    },
+    {
+      "symbol": "NLICL",
+      "name_en": "National Life Insurance Co. Ltd.",
+      "name_np": "नेशनल लाइफ इन्स्योरेन्स कम्पनी लिमिटेड",
+      "sector": "life_insurance",
+      "sector_en": "Life Insurance",
+      "sector_np": "जीवन बीमा"
+    },
+    {
+      "symbol": "CLI",
+      "name_en": "Citizen Life Insurance Company Limited",
+      "name_np": "सिटिजन लाइफ इन्स्योरेन्स कम्पनी लिमिटेड",
+      "sector": "life_insurance",
+      "sector_en": "Life Insurance",
+      "sector_np": "जीवन बीमा"
+    },
+    {
+      "symbol": "RNLI",
+      "name_en": "Reliable Nepal Life Insurance Limited",
+      "name_np": "रिलायबल नेपाल लाइफ इन्स्योरेन्स लिमिटेड",
+      "sector": "life_insurance",
+      "sector_en": "Life Insurance",
+      "sector_np": "जीवन बीमा"
+    },
+    {
+      "symbol": "ILI",
+      "name_en": "IME Life Insurance Company Limited",
+      "name_np": "आइएमई लाइफ इन्स्योरेन्स कम्पनी लिमिटेड",
+      "sector": "life_insurance",
+      "sector_en": "Life Insurance",
+      "sector_np": "जीवन बीमा"
+    },
+    {
+      "symbol": "SNLI",
+      "name_en": "Sun Nepal Life Insurance Company Limited",
+      "name_np": "सन नेपाल लाइफ इन्स्योरेन्स कम्पनी लिमिटेड",
+      "sector": "life_insurance",
+      "sector_en": "Life Insurance",
+      "sector_np": "जीवन बीमा"
+    },
+    {
+      "symbol": "SJLIC",
+      "name_en": "SuryaJyoti Life Insurance Company Limited",
+      "name_np": "सूर्यज्योति लाइफ इन्स्योरेन्स कम्पनी लिमिटेड",
+      "sector": "life_insurance",
+      "sector_en": "Life Insurance",
+      "sector_np": "जीवन बीमा"
+    },
+    {
+      "symbol": "SRLI",
+      "name_en": "Sanima Reliance Life Insurance Limited",
+      "name_np": "सानिमा रिलायन्स लाइफ इन्स्योरेन्स लिमिटेड",
+      "sector": "life_insurance",
+      "sector_en": "Life Insurance",
+      "sector_np": "जीवन बीमा"
+    },
+    {
+      "symbol": "HLI",
+      "name_en": "Himalayan Life Insurance Limited",
+      "name_np": "हिमालयन लाइफ इन्स्योरेन्स लिमिटेड",
+      "sector": "life_insurance",
+      "sector_en": "Life Insurance",
+      "sector_np": "जीवन बीमा"
+    },
+    {
+      "symbol": "PMLI",
+      "name_en": "Prabhu Mahalaxmi Life Insurance Limited",
+      "name_np": "प्रभु महालक्ष्मी लाइफ इन्स्योरेन्स लिमिटेड",
+      "sector": "life_insurance",
+      "sector_en": "Life Insurance",
+      "sector_np": "जीवन बीमा"
+    },
+    {
+      "symbol": "GMLI",
+      "name_en": "Guardian Micro-Life Insurance Limited",
+      "name_np": "गार्डियन माइक्रो लाइफ इन्स्योरेन्स लिमिटेड",
+      "sector": "life_insurance",
+      "sector_en": "Life Insurance",
+      "sector_np": "जीवन बीमा"
+    },
+    {
+      "symbol": "CREST",
+      "name_en": "Crest Micro Life Insurance Ltd.",
+      "name_np": "क्रेस्ट माइक्रो लाइफ इन्स्योरेन्स लिमिटेड",
+      "sector": "life_insurance",
+      "sector_en": "Life Insurance",
+      "sector_np": "जीवन बीमा"
+    },
+    {
+      "symbol": "BNL",
+      "name_en": "Bottlers Nepal (Balaju) Limited",
+      "name_np": "बटलर्स नेपाल (बालाजु) लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "BNT",
+      "name_en": "Bottlers Nepal (Terai) Limited",
+      "name_np": "बटलर्स नेपाल (तराई) लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "HDL",
+      "name_en": "Himalayan Distillery Limited",
+      "name_np": "हिमालयन डिस्टिलरी लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "NLO",
+      "name_en": "Nepal Lube Oil Limited",
+      "name_np": "नेपाल ल्युब आयल लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "UNL",
+      "name_en": "Unilever Nepal Limited",
+      "name_np": "युनिलिभर नेपाल लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "SHIVM",
+      "name_en": "Shivam Cements Limited",
+      "name_np": "शिवम सिमेन्ट्स लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "SARBTM",
+      "name_en": "Sarbottam Cement Limited",
+      "name_np": "सर्वोत्तम सिमेन्ट लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "RSML",
+      "name_en": "Reliance Spinning Mills Limited",
+      "name_np": "रिलायन्स स्पिनिङ मिल्स लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "SONA",
+      "name_en": "Sonapur Minerals and Oil Limited",
+      "name_np": "सोनापुर मिनरल्स एण्ड आयल लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "OMPL",
+      "name_en": "Om Megashree Pharmaceuticals Limited",
+      "name_np": "ओम मेगाश्री फार्मास्युटिकल्स लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "GCIL",
+      "name_en": "Ghorahi Cement Industry Limited",
+      "name_np": "घोराही सिमेन्ट इन्डस्ट्री लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "SAGAR",
+      "name_en": "Sagar Distillery Limited",
+      "name_np": "सागर डिस्टिलरी लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "SAIL",
+      "name_en": "Shreenagar Agritech Industries Limited",
+      "name_np": "श्रीनगर एग्रिटेक इन्डस्ट्रिज लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "SYPNL",
+      "name_en": "SY Panel Nepal Limited",
+      "name_np": "एसवाई प्यानल नेपाल लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "ECL",
+      "name_en": "Everest Colour Limited",
+      "name_np": "एभरेष्ट कलर लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "SOPL",
+      "name_en": "Sopan Pharmaceuticals Limited",
+      "name_np": "सोपान फार्मास्युटिकल्स लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "SAPIL",
+      "name_en": "Sarvottam Paints Industries Limited",
+      "name_np": "सर्वोत्तम पेन्ट्स इन्डस्ट्रिज लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "PCIL",
+      "name_en": "Palpa Cement Industries Limited",
+      "name_np": "पाल्पा सिमेन्ट इन्डस्ट्रिज लिमिटेड",
+      "sector": "manufacturing_and_processing",
+      "sector_en": "Manufacturing And Processing",
+      "sector_np": "उत्पादन तथा प्रशोधन"
+    },
+    {
+      "symbol": "CBBL",
+      "name_en": "Chhimek Laghubitta Bittiya Sanstha Limited",
+      "name_np": "छिमेक लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "DDBL",
+      "name_en": "Deprosc Laghubitta Bittiya Sanstha Limited",
+      "name_np": "डिप्रोक्स लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "FMDBL",
+      "name_en": "First Micro Finance Laghubitta Bittiya Sanstha Limited",
+      "name_np": "फर्स्ट माइक्रोफाइनान्स लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "KMCDB",
+      "name_en": "Kalika Laghubitta Bittiya Sanstha Limited",
+      "name_np": "कालिका लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "NUBL",
+      "name_en": "Nirdhan Utthan Laghubitta Bittiya Sanstha Limited",
+      "name_np": "निर्धन उत्थान लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "SKBBL",
+      "name_en": "Sana Kisan Bikas Laghubitta Bittiya Sanstha Limited",
+      "name_np": "साना किसान विकास लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "SLBBL",
+      "name_en": "Swarojgar Laghubitta Bittiya Sanstha Ltd.",
+      "name_np": "स्वरोजगार लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "SWBBL",
+      "name_en": "Swabalamban Laghubitta Bittiya Sanstha Limited",
+      "name_np": "स्वावलम्बन लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "MLBBL",
+      "name_en": "Mithila Laghubitta Bittiya Sanstha Ltd.",
+      "name_np": "मिथिला लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "LLBS",
+      "name_en": "Laxmi Laghubitta Bittiya Sanstha Ltd.",
+      "name_np": "लक्ष्मी लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "JSLBB",
+      "name_en": "Janautthan Samudayic Laghubitta Bittiya Sanstha Limited",
+      "name_np": "जनउत्थान सामुदायिक लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "VLBS",
+      "name_en": "Vijaya Laghubitta Bittiya Sanstha Limited",
+      "name_np": "विजया लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "RSDC",
+      "name_en": "RSDC Laghubitta Bittiya Sanstha Ltd.",
+      "name_np": "आरएसडीसी लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "NMBMF",
+      "name_en": "NMB Laghubitta Bittiya Sanstha Ltd.",
+      "name_np": "एनएमबि लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "MERO",
+      "name_en": "Meromicrofinance Laghubitta Bittiya Sanstha Ltd.",
+      "name_np": "मेरो माइक्रोफाइनान्स लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "NADEP",
+      "name_en": "Nadep Laghubitta Bittiya Sanstha Ltd.",
+      "name_np": "नादेप लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "ALBSL",
+      "name_en": "Asha Laghubitta Bittiya Sanstha Limited",
+      "name_np": "आशा लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "NMFBS",
+      "name_en": "National Laghubitta Bittiya Sanstha Limited",
+      "name_np": "नेशनल लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "GMFBS",
+      "name_en": "Ganapati Microfinance Bittiya Sanstha Ltd",
+      "name_np": "गणपति माइक्रोफाइनान्स वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "HLBSL",
+      "name_en": "Himalayan Laghubitta Bittiya Sanstha Limited",
+      "name_np": "हिमालयन लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "ILBS",
+      "name_en": "Infinity Laghubitta Bittiya Sanstha Limited",
+      "name_np": "इन्फिनिटी लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "FOWAD",
+      "name_en": "Forward Microfinance Laghubitta Bittiya Sanstha Ltd.",
+      "name_np": "फरवार्ड माइक्रोफाइनान्स लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "SMATA",
+      "name_en": "Samata Gharelu Laghubitta Bittiya Sanstha Limited",
+      "name_np": "समता घरेलु लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "MSLB",
+      "name_en": "Mahuli Laghubitta Bittiya Sanstha Ltd.",
+      "name_np": "महुली लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "GILB",
+      "name_en": "Global IME Laghubitta Bittiya Sanstha Ltd.",
+      "name_np": "ग्लोबल आइएमई लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "SMB",
+      "name_en": "Support Laghubitta Bittiya Sanstha Limited",
+      "name_np": "सपोर्ट लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "GBLBS",
+      "name_en": "Grameen Bikas Laghubitta Bittiya Sanstha Ltd.",
+      "name_np": "ग्रामीण विकास लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "NESDO",
+      "name_en": "NESDO Sambridha Laghubitta Bittiya Sanstha Limited",
+      "name_np": "नेस्डो सम्बृद्ध लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "MLBSL",
+      "name_en": "Mahila Laghubitta Bittiya Sanstha Limited",
+      "name_np": "महिला लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "GLBSL",
+      "name_en": "Gurans Laghubitta Bittiya Sanstha Limited",
+      "name_np": "गुराँस लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "NICLBSL",
+      "name_en": "NIC Asia Laghubitta Bittiya Sanstha Limited",
+      "name_np": "एनआईसी एशिया लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "SLBSL",
+      "name_en": "Samudayik Laghubitta Bittiya Sanstha Limited",
+      "name_np": "सामुदायिक लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "UNLB",
+      "name_en": "Unique Nepal Laghubitta Bittiya Sanstha Limited",
+      "name_np": "युनिक नेपाल लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "SWASTIK",
+      "name_en": "Swastik Laghubitta Bittiya Sanstha Limited",
+      "name_np": "स्वस्तिक लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "JBLB",
+      "name_en": "Jeevan Bikas Laghubitta Bittiya Sanstha Limited",
+      "name_np": "जीवन विकास लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "SHLB",
+      "name_en": "Shrijanshil Laghubitta Bittiya Sanstha Limited",
+      "name_np": "सिर्जनशील लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "ULBSL",
+      "name_en": "Upakar Laghubitta Bittiya Sanstha Limited",
+      "name_np": "उपकार लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "SMFBS",
+      "name_en": "Swabhimaan Laghubitta Bittiya Sanstha Ltd",
+      "name_np": "स्वाभिमान लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "DLBS",
+      "name_en": "Dhaulagiri Laghubitta Bittiya Sanstha Limited",
+      "name_np": "धौलागिरि लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "ANLB",
+      "name_en": "Aatmanirbhar Laghubitta Bittiya Sanstha Limited",
+      "name_np": "आत्मनिर्भर लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "MLBS",
+      "name_en": "Manushi Laghubitta Bittiya Sanstha Limited",
+      "name_np": "मानुषी लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "AVYAN",
+      "name_en": "Aviyan Laghubitta Bittiya Sanstha Limited",
+      "name_np": "अभियान लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "ACLBSL",
+      "name_en": "Aarambha Chautari Laghubitta Bittiya Sanstha Limited",
+      "name_np": "आरम्भ चौतारी लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "USLB",
+      "name_en": "Unnati Sahakarya Laghubitta Bittiya Sanstha Limited",
+      "name_np": "उन्नति सहकार्य लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "CYCL",
+      "name_en": "CYC Nepal Laghubitta Bittiya Sanstha Limited",
+      "name_np": "सीवाईसी नेपाल लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "SWMF",
+      "name_en": "Suryodaya Womi Laghubitta Bittiya Sanstha Limited",
+      "name_np": "सूर्योदय वोमी लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "NMLBBL",
+      "name_en": "Nerude Mirmire Laghubitta Bittiya Sanstha Limited",
+      "name_np": "नेरुडे मिरमिरे लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "MATRI",
+      "name_en": "Matribhumi Laghubitta Bittiya Sanstha Limited",
+      "name_np": "मातृभूमि लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "SMPDA",
+      "name_en": "Sampada Laghubitta Bittiya Sanstha Limited",
+      "name_np": "सम्पदा लघुवित्त वित्तीय संस्था लिमिटेड",
+      "sector": "microfinance",
+      "sector_en": "Microfinance",
+      "sector_np": "लघुवित्त"
+    },
+    {
+      "symbol": "SEF",
+      "name_en": "Siddhartha Equity Fund",
+      "name_np": "सिद्धार्थ इक्विटी फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "SAEF",
+      "name_en": "Sanima Equity Fund",
+      "name_np": "सानिमा इक्विटी फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NBF2",
+      "name_en": "Nabil Balanced Fund-2",
+      "name_np": "नबिल ब्यालेन्स्ड फन्ड-२",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "CMF2",
+      "name_en": "Citizens Mutual Fund-2",
+      "name_np": "सिटिजन्स म्युचुअल फन्ड-२",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NIBLSF",
+      "name_en": "NIBL Sahabhagita Fund",
+      "name_np": "एनआईबिएल सहभागिता फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "SIGS2",
+      "name_en": "Siddhartha Investment Growth Scheme - 2",
+      "name_np": "सिद्धार्थ इन्भेष्टमेन्ट ग्रोथ स्किम-२",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NICBF",
+      "name_en": "NIC Asia Balanced Fund",
+      "name_np": "एनआईसी एशिया ब्यालेन्स्ड फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "SFMF",
+      "name_en": "Sunrise First Mutual Fund",
+      "name_np": "सनराइज फर्स्ट म्युचुअल फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "LUK",
+      "name_en": "Laxmi Unnati Kosh",
+      "name_np": "लक्ष्मी उन्नति कोष",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NADDF",
+      "name_en": "NIC Asia Dynamic Debt Fund",
+      "name_np": "एनआईसी एशिया डाइनामिक डेट फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "SLCF",
+      "name_en": "Sanima Large Cap Fund",
+      "name_np": "सानिमा लार्ज क्याप फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "KEF",
+      "name_en": "Kumari Equity Fund",
+      "name_np": "कुमारी इक्विटी फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "SBCF",
+      "name_en": "Sunrise Bluechip Fund",
+      "name_np": "सनराइज ब्लुचिप फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NIBSF2",
+      "name_en": "NIBL Samriddhi Fund 2",
+      "name_np": "एनआईबिएल समृद्धि फन्ड-२",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "PSF",
+      "name_en": "Prabhu Select Fund",
+      "name_np": "प्रभु सेलेक्ट फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NICSF",
+      "name_en": "NIC Asia Select - 30 (Index Fund)",
+      "name_np": "एनआईसी एशिया सेलेक्ट-३० (इन्डेक्स फन्ड)",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "SSIS",
+      "name_en": "Siddhartha Systematic Investment Scheme",
+      "name_np": "सिद्धार्थ सिस्टमेटिक इन्भेष्टमेन्ट स्किम",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "RMF1",
+      "name_en": "RBB Mutual Fund 1",
+      "name_np": "आरबिबि म्युचुअल फन्ड-१",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "MMF1",
+      "name_en": "Mega Mutual Fund-1",
+      "name_np": "मेगा म्युचुअल फन्ड-१",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NMBSBFE",
+      "name_en": "NMB Saral Bachat Fund-E",
+      "name_np": "एनएमबि सरल बचत फन्ड-ई",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NBF3",
+      "name_en": "Nabil Balanced Fund-3",
+      "name_np": "नबिल ब्यालेन्स्ड फन्ड-३",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "KDBY",
+      "name_en": "Kumari Dhanabriddhi Yojana",
+      "name_np": "कुमारी धनवृद्धि योजना",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NICFC",
+      "name_en": "NIC Asia Flexi Cap Fund",
+      "name_np": "एनआईसी एशिया फ्लेक्सी क्याप फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "GIBF1",
+      "name_en": "Global IME Balanced Fund-1",
+      "name_np": "ग्लोबल आइएमई ब्यालेन्स्ड फन्ड-१",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "SLK",
+      "name_en": "Shubha Laxmi Kosh",
+      "name_np": "शुभ लक्ष्मी कोष",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NSIF2",
+      "name_en": "NMB Sulav Investment Fund - 2",
+      "name_np": "एनएमबि सुलभ इन्भेष्टमेन्ट फन्ड-२",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "SAGF",
+      "name_en": "Sanima Growth Fund",
+      "name_np": "सानिमा ग्रोथ फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NFCF",
+      "name_en": "Nabil Flexi Cap Fund",
+      "name_np": "नबिल फ्लेक्सी क्याप फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NIBLGF",
+      "name_en": "NIBL Growth Fund",
+      "name_np": "एनआईबिएल ग्रोथ फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "SFEF",
+      "name_en": "Sunrise Focused Equity Fund",
+      "name_np": "सनराइज फोकस्ड इक्विटी फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "PRSF",
+      "name_en": "Prabhu Smart Fund",
+      "name_np": "प्रभु स्मार्ट फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "KSLY",
+      "name_en": "Kumari Sunaulo Lagani Yojana",
+      "name_np": "कुमारी सुनौलो लगानी योजना",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "SIGS3",
+      "name_en": "Siddhartha Investment Growth Scheme 3",
+      "name_np": "सिद्धार्थ इन्भेष्टमेन्ट ग्रोथ स्किम-३",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "C30MF",
+      "name_en": "Citizens Super 30 Mutual Fund",
+      "name_np": "सिटिजन्स सुपर ३० म्युचुअल फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "RMF2",
+      "name_en": "RBB Mutual Fund 2",
+      "name_np": "आरबिबि म्युचुअल फन्ड-२",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "LVF2",
+      "name_en": "Laxmi Value Fund 2",
+      "name_np": "लक्ष्मी भ्यालु फन्ड-२",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "H8020",
+      "name_en": "Himalayan 80-20",
+      "name_np": "हिमालयन ८०-२०",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NICGF2",
+      "name_en": "NIC Asia Growth Fund-2",
+      "name_np": "एनआईसी एशिया ग्रोथ फन्ड-२",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NIBLSTF",
+      "name_en": "NIBL Stable Fund",
+      "name_np": "एनआईबिएल स्टेबल फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "KSY",
+      "name_en": "Kumari Sabal Yojana",
+      "name_np": "कुमारी सबल योजना",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "MNMF1",
+      "name_en": "Muktinath Mutual Fund 1",
+      "name_np": "मुक्तिनाथ म्युचुअल फन्ड-१",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "GSY",
+      "name_en": "Garima Samriddhi Yojana",
+      "name_np": "गरिमा समृद्धि योजना",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NMBHF2",
+      "name_en": "NMB Hybrid Fund L-II",
+      "name_np": "एनएमबि हाइब्रिड फन्ड एल-२",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "SFF",
+      "name_en": "Sanima Flexi Fund",
+      "name_np": "सानिमा फ्लेक्सी फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "MBLEF",
+      "name_en": "MBL Equity Fund",
+      "name_np": "एमबिएल इक्विटी फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "RSY",
+      "name_en": "Reliable Samriddhi Yojana",
+      "name_np": "रिलायबल समृद्धि योजना",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "PSIS",
+      "name_en": "Prabhu Systematic Investment Scheme",
+      "name_np": "प्रभु सिस्टमेटिक इन्भेष्टमेन्ट स्किम",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "GBIMESY2",
+      "name_en": "Global IME Samunnat Yojana - II",
+      "name_np": "ग्लोबल आइएमई समुन्नत योजना-२",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "CSBY",
+      "name_en": "Citizens Sadabahar Yojana",
+      "name_np": "सिटिजन्स सदाबहार योजना",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NICELIS",
+      "name_en": "NIC Asia Equity Linked Investment Scheme",
+      "name_np": "एनआईसी एशिया इक्विटी लिंक्ड इन्भेष्टमेन्ट स्किम",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NI31",
+      "name_en": "NI 31",
+      "name_np": "एनआई ३१",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "RBBF40",
+      "name_en": "RBB Focus 40",
+      "name_np": "आरबिबि फोकस ४०",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "HLICF",
+      "name_en": "HLI Large Cap Fund",
+      "name_np": "एचएलआई लार्ज क्याप फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "MSIP",
+      "name_en": "Machhapuchchhre SIP Yojana",
+      "name_np": "माछापुच्छ्रे एसआईपी योजना",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "CSY",
+      "name_en": "Citizens Santulit Yojana",
+      "name_np": "सिटिजन्स सन्तुलित योजना",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NSY",
+      "name_en": "Nepal Life Samriddhi Lagani Yojana",
+      "name_np": "नेपाल लाइफ समृद्धि लगानी योजना",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "GASY",
+      "name_en": "Garima Subarna Yojana",
+      "name_np": "गरिमा सुवर्ण योजना",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "SEF2",
+      "name_en": "Siddhartha Equity Fund 2",
+      "name_np": "सिद्धार्थ इक्विटी फन्ड-२",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "SAEF2",
+      "name_en": "Sanima Equity Fund-2",
+      "name_np": "सानिमा इक्विटी फन्ड-२",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "LSH12",
+      "name_en": "LS Horizon 12",
+      "name_np": "एलएस होराइजन १२",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NICEF",
+      "name_en": "NIC Asia Equity Opportunity Fund",
+      "name_np": "एनआईसी एशिया इक्विटी अपर्च्युनिटी फन्ड",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "MNMF2",
+      "name_en": "Muktinath Mutual Fund-2",
+      "name_np": "मुक्तिनाथ म्युचुअल फन्ड-२",
+      "sector": "mutual_fund",
+      "sector_en": "Mutual Fund",
+      "sector_np": "म्युचुअल फन्ड"
+    },
+    {
+      "symbol": "NICL",
+      "name_en": "Nepal Insurance Co. Ltd.",
+      "name_np": "नेपाल इन्स्योरेन्स कम्पनी लिमिटेड",
+      "sector": "non_life_insurance",
+      "sector_en": "Non Life Insurance",
+      "sector_np": "निर्जीवन बीमा"
+    },
+    {
+      "symbol": "NIL",
+      "name_en": "Neco Insurance Co. Ltd.",
+      "name_np": "नेको इन्स्योरेन्स लिमिटेड",
+      "sector": "non_life_insurance",
+      "sector_en": "Non Life Insurance",
+      "sector_np": "निर्जीवन बीमा"
+    },
+    {
+      "symbol": "NLG",
+      "name_en": "NLG Insurance Company Ltd.",
+      "name_np": "एनएलजी इन्स्योरेन्स कम्पनी लिमिटेड",
+      "sector": "non_life_insurance",
+      "sector_en": "Non Life Insurance",
+      "sector_np": "निर्जीवन बीमा"
+    },
+    {
+      "symbol": "SICL",
+      "name_en": "Shikhar Insurance Co. Ltd.",
+      "name_np": "शिखर इन्स्योरेन्स कम्पनी लिमिटेड",
+      "sector": "non_life_insurance",
+      "sector_en": "Non Life Insurance",
+      "sector_np": "निर्जीवन बीमा"
+    },
+    {
+      "symbol": "PRIN",
+      "name_en": "Prabhu Insurance Ltd.",
+      "name_np": "प्रभु इन्स्योरेन्स लिमिटेड",
+      "sector": "non_life_insurance",
+      "sector_en": "Non Life Insurance",
+      "sector_np": "निर्जीवन बीमा"
+    },
+    {
+      "symbol": "RBCL",
+      "name_en": "Rastriya Beema Company Limited",
+      "name_np": "राष्ट्रिय बीमा कम्पनी लिमिटेड",
+      "sector": "non_life_insurance",
+      "sector_en": "Non Life Insurance",
+      "sector_np": "निर्जीवन बीमा"
+    },
+    {
+      "symbol": "IGI",
+      "name_en": "IGI Prudential Insurance Company Limited",
+      "name_np": "आइजीआई प्रुडेन्सियल इन्स्योरेन्स लिमिटेड",
+      "sector": "non_life_insurance",
+      "sector_en": "Non Life Insurance",
+      "sector_np": "निर्जीवन बीमा"
+    },
+    {
+      "symbol": "HEI",
+      "name_en": "Himalayan Everest Insurance Limited",
+      "name_np": "हिमालयन एभरेष्ट इन्स्योरेन्स लिमिटेड",
+      "sector": "non_life_insurance",
+      "sector_en": "Non Life Insurance",
+      "sector_np": "निर्जीवन बीमा"
+    },
+    {
+      "symbol": "SGIC",
+      "name_en": "Sanima GIC Insurance Limited",
+      "name_np": "सानिमा जीआईसी इन्स्योरेन्स लिमिटेड",
+      "sector": "non_life_insurance",
+      "sector_en": "Non Life Insurance",
+      "sector_np": "निर्जीवन बीमा"
+    },
+    {
+      "symbol": "SPIL",
+      "name_en": "Siddhartha Premier Insurance Limited",
+      "name_np": "सिद्धार्थ प्रिमियर इन्स्योरेन्स लिमिटेड",
+      "sector": "non_life_insurance",
+      "sector_en": "Non Life Insurance",
+      "sector_np": "निर्जीवन बीमा"
+    },
+    {
+      "symbol": "SALICO",
+      "name_en": "Sagarmatha Lumbini Insurance Co. Limited",
+      "name_np": "सगरमाथा लुम्बिनी इन्स्योरेन्स कम्पनी लिमिटेड",
+      "sector": "non_life_insurance",
+      "sector_en": "Non Life Insurance",
+      "sector_np": "निर्जीवन बीमा"
+    },
+    {
+      "symbol": "UAIL",
+      "name_en": "United Ajod Insurance Limited",
+      "name_np": "युनाइटेड अजोड इन्स्योरेन्स लिमिटेड",
+      "sector": "non_life_insurance",
+      "sector_en": "Non Life Insurance",
+      "sector_np": "निर्जीवन बीमा"
+    },
+    {
+      "symbol": "NMIC",
+      "name_en": "Nepal Micro Insurance Co. Ltd.",
+      "name_np": "नेपाल माइक्रो इन्स्योरेन्स कम्पनी लिमिटेड",
+      "sector": "non_life_insurance",
+      "sector_en": "Non Life Insurance",
+      "sector_np": "निर्जीवन बीमा"
+    },
+    {
+      "symbol": "NTC",
+      "name_en": "Nepal Doorsanchar Company Limited",
+      "name_np": "नेपाल दूरसञ्चार कम्पनी लिमिटेड",
+      "sector": "others",
+      "sector_en": "Others",
+      "sector_np": "अन्य"
+    },
+    {
+      "symbol": "NRIC",
+      "name_en": "Nepal Re-Insurance Company Limited",
+      "name_np": "नेपाल पुनर्बीमा कम्पनी लिमिटेड",
+      "sector": "others",
+      "sector_en": "Others",
+      "sector_np": "अन्य"
+    },
+    {
+      "symbol": "HRL",
+      "name_en": "Himalayan Reinsurance Limited",
+      "name_np": "हिमालयन रिइन्स्योरेन्स लिमिटेड",
+      "sector": "others",
+      "sector_en": "Others",
+      "sector_np": "अन्य"
+    },
+    {
+      "symbol": "MKCL",
+      "name_en": "Muktinath Krishi Company Limited",
+      "name_np": "मुक्तिनाथ कृषि कम्पनी लिमिटेड",
+      "sector": "others",
+      "sector_en": "Others",
+      "sector_np": "अन्य"
+    },
+    {
+      "symbol": "TTL",
+      "name_en": "Trade Tower Limited",
+      "name_np": "ट्रेड टावर लिमिटेड",
+      "sector": "others",
+      "sector_en": "Others",
+      "sector_np": "अन्य"
+    },
+    {
+      "symbol": "JHAPA",
+      "name_en": "Jhapa Energy Limited",
+      "name_np": "झापा इनर्जी लिमिटेड",
+      "sector": "others",
+      "sector_en": "Others",
+      "sector_np": "अन्य"
+    },
+    {
+      "symbol": "NRM",
+      "name_en": "Nepal Republic Media Limited",
+      "name_np": "नेपाल रिपब्लिक मिडिया लिमिटेड",
+      "sector": "others",
+      "sector_en": "Others",
+      "sector_np": "अन्य"
+    },
+    {
+      "symbol": "PURE",
+      "name_en": "Pure Energy Ltd.",
+      "name_np": "प्योर इनर्जी लिमिटेड",
+      "sector": "others",
+      "sector_en": "Others",
+      "sector_np": "अन्य"
+    },
+    {
+      "symbol": "NWCL",
+      "name_en": "Nepal Warehousing Company Limited",
+      "name_np": "नेपाल वेयरहाउसिङ कम्पनी लिमिटेड",
+      "sector": "others",
+      "sector_en": "Others",
+      "sector_np": "अन्य"
+    },
+    {
+      "symbol": "BBC",
+      "name_en": "Bishal Bazar Company Limited",
+      "name_np": "विशाल बजार कम्पनी लिमिटेड",
+      "sector": "trading",
+      "sector_en": "Trading",
+      "sector_np": "व्यापार"
+    },
+    {
+      "symbol": "STC",
+      "name_en": "Salt Trading Corporation",
+      "name_np": "साल्ट ट्रेडिङ कर्पोरेसन लिमिटेड",
+      "sector": "trading",
+      "sector_en": "Trading",
+      "sector_np": "व्यापार"
+    },
+    {
+      "symbol": "NMBSEL",
+      "name_en": "NMB Securities Limited",
+      "name_np": "एनएमबि सेक्युरिटिज लिमिटेड",
+      "sector": "trading",
+      "sector_en": "Trading",
+      "sector_np": "व्यापार"
+    }
+  ]
+}

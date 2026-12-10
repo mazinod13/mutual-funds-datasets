@@ -1,0 +1,6 @@
+reports/
+__pycache__/
+tessdata/
+
+ocr_models/cache/
+venv/
