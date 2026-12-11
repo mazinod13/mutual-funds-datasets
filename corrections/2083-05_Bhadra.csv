@@ -1,0 +1,32 @@
+﻿fund,action,row_symbol,symbol,company,sector,units,value,ocr_units,ocr_value
+GIBF1,fix,PCBL,PCBL,Prime Commercial Bank,,35100.0,8599500.0,8599.0,500.0
+H8020,fix,NLG,NLG,Nlg Insurance,,4330.0,2332571.0,4330.0,1332571.0
+H8020,fix,SWASTIK,SWASTIK,Swastik Laghubitta Bittiya Sanstha Limited,,7.0,12607.0,0,12607.0
+MMF1,relabel,SMHL,SKHL,Super Khudi Hydropower Limited,Hydropower,485.0,363313.5,785.0,363314.0
+NBF2,fix,SAGAR,SAGAR,Sagar Distillery Limited,,1271.0,2020890.0,1271.0,20920890.0
+NBF2,fix,SHPC,SHPC,Sanima Mai Hydropower,,2.0,1050.0,0,1090.0
+NBF3,drop,NBF2,,,,,,0,3.0
+NIBLGF,fix,PCIL,PCIL,Palpa Cement Industries Limited,,1660.0,1025880.0,20.0,968200.0
+NIBLGF,fix,UNL,UNL,Unilever Nepal,,20.0,968200.0,1660.0,1025880.0
+NIBLSTF,add,,BGWT,Bhagawati Hydropower Development Company Limited,Hydropower,1.0,490.0,,
+NICBF,fix,APHL,APHL,Appolo Hydropower Limited,,255.0,176715.0,0,176715.0
+NICBF,fix,API,API,Api Power,,18000.0,6103800.0,1200.0,6103800.0
+NICBF,fix,CHCL,CHCL,Chilime Hydropower,,1.0,354.9,0,355.0
+NICBF,fix,PCIL,PCIL,Palpa Cement Industries Limited,,1556.0,961608.0,0,961608.0
+NICBF,relabel,SEF2,SIGS2,Siddhartha Investment Growth Scheme 2,Mutual Funds,500000.0,4530000.0,500000.0,4530000.0
+NICFC,fix,API,API,Api Power,,30000.0,10173000.0,0,10173000.0
+NICFC,fix,NUBL,NUBL,Nirdhan Utthan Bank,,47955.0,27813900.0,0,47955.0
+NICFC,fix,PPL,PPL,Peoples Power Limited,,2.0,640.0,0,640.0
+NICGF2,add,,NMBHF2,NMB Hybrid Fund L- II,Mutual Funds,500000.0,4235000.0,,
+NSY,relabel,SABBL,SADBL,Shangrila Development Bank,Development Banks,81161.0,33892833.6,81161.0,33892834.0
+NSY,relabel,GASY,GSYA,Garima Subarna Yojana,,250000.0,2455000.0,250000.0,2455000.0
+RBBF40,drop,RMF1,,,,,,0,2.33
+RSY,fix,KHPL,KHPL,Kalinchock Hydropower Limited,,2062.0,1554748.0,0,2062.0
+RSY,relabel,NABBC,FMDBL,First Micro Finance Development Bank,Microfinance,21391.0,15786558.0,21391.0,15786558.0
+RSY,add,,ALICL,Asian Life Insurance,Life Insurance,343.0,142688.0,,
+RSY2,fix,HDL,HDL,Himalayan Distillery,,6508.0,7835632.0,0,6508.0
+RSY2,fix,LICN,LICN,Life Insurance Nepal,,15781.0,12293399.0,0,15781.0
+RSY2,add,,NGPL,Ngadi Group Power Ltd.,Hydropower,21712.0,8878036.8,,
+RSY2,drop,RIDI,,,,,,0,21712.0
+SBCF,fix,API,API,Api Power,,1.0,344.0,0,344.0
+SBCF,fix,SGHC,SGHC,Swet-Ganga Hydropower & Construction Limited,,42605.0,12977483.0,4.0,12977483.0

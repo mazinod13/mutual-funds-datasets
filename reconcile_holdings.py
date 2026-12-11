@@ -57,16 +57,29 @@ def our_holdings(path, month_label):
     return out
 
 
+ALIASES_CSV = OUT.parent / "symbol_aliases.csv"
+
+
+def symbol_aliases():
+    """API symbol -> real symbol, for typos in the API data (symbol_aliases.csv)."""
+    import csv
+    if not ALIASES_CSV.exists():
+        return {}
+    with ALIASES_CSV.open(encoding="utf-8-sig") as f:
+        return {r["api_symbol"].strip(): r["symbol"].strip() for r in csv.DictReader(f) if r.get("api_symbol")}
+
+
 def api_holdings(data, month_bs):
     rows = ((data.get("holdings_monthly") or {}).get("by_month") or {}).get(month_bs)
     if rows is None:
         return None
+    alias = symbol_aliases()
     out = collections.defaultdict(lambda: [0.0, 0.0, ""])
     for h in rows:
-        a = out[h["symbol"]]
+        a = out[alias.get(h["symbol"], h["symbol"])]
         a[0] += h.get("qty") or 0
         a[1] += h.get("amount") or 0
-        a[2] = h.get("company") or ""
+        a[2] = h.get("company") or a[2]
     return out
 
 

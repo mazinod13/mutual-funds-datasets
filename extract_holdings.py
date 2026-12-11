@@ -83,12 +83,12 @@ FUNDS = {  # symbol -> (fund name, manager)
 }
 
 SECTORS = [  # (keyword in Nepali heading, English sector) -- first match wins
-    ("वाणिज्य", "Commercial Banks"), ("बाणिज्य", "Commercial Banks"), ("विकास बैंक", "Development Banks"),
+    ("वाणिज्य", "Commercial Banks"), ("बाणिज्य", "Commercial Banks"), ("वाि0ाज्य", "Commercial Banks"), ("विकास बैंक", "Development Banks"),
     ("लघुवित्त", "Microfinance"), ("लघु वित्त", "Microfinance"), ("फाइनान्स", "Finance"),
     ("वित्त कम्पनी", "Finance"), ("पुनर्बीमा", "Reinsurance"), ("पुनर्बिमा", "Reinsurance"),
     ("निर्जीवन", "Non-Life Insurance"), ("निर्जिवन", "Non-Life Insurance"),
     ("जीवन", "Life Insurance"), ("जिवन", "Life Insurance"), ("जलविद्युत", "Hydropower"),
-    ("जल विद्युत", "Hydropower"), ("हाइड्रो", "Hydropower"), ("उत्पादन", "Manufacturing & Processing"),
+    ("जल विद्युत", "Hydropower"), ("हाइड्रो", "Hydropower"), ("हाइ8्रो", "Hydropower"), ("उत्पादन", "Manufacturing & Processing"),
     ("होटल", "Hotels & Tourism"), ("होटेल", "Hotels & Tourism"), ("व्यापार", "Trading"),
     ("ट्रेडिङ", "Trading"), ("ट्रेडिंग", "Trading"),
     ("सामूहिक", "Mutual Funds"), ("सामुहिक", "Mutual Funds"), ("म्युचुअल", "Mutual Funds"),
@@ -335,7 +335,9 @@ def unlabeled_sector_start(lines, left, limit):
             ntoks = [t for t in ts[1:] if is_num(t)]
             nums = [to_number(t["text"]) for t in ntoks]
             # holdings rows: whole-number units, then value (NAV-statement rows have two amounts)
-            if SERIAL_RE.match(ts[0]["text"]) and abs(ts[0]["x0"] - left) < 14 and len(nums) >= 2                     and "." not in ntoks[-2]["text"] and nums[-2] and 1.5 < nums[-1] / nums[-2] < 50000:
+            negative = any(t["text"].startswith("(") for t in ntoks)    # "(6,829,746)": a NAV line
+            if SERIAL_RE.match(ts[0]["text"]) and abs(ts[0]["x0"] - left) < 14 and len(nums) >= 2 \
+                    and not negative and "." not in ntoks[-2]["text"] and nums[-2] and 1.5 < nums[-1] / nums[-2] < 50000:
                 vals.append(nums[-1])
                 j -= 1
             else:
@@ -444,6 +446,7 @@ def parse_tables(toks):
         tlines = group_lines(texttoks)
 
         anchors = []   # rows and totals, in reading order
+        orphan = None  # the last text line nothing took: a name the serial sits below the middle of
         for ln in tlines:
             ts = ln["toks"]
             while ts and (re.fullmatch(r"[-–—।|:]+", ts[0]["text"]) or
@@ -453,13 +456,23 @@ def parse_tables(toks):
                 continue
             txt = " ".join(t["text"] for t in ts)
             first = ts[0]
-            if SERIAL_RE.match(first["text"]) and abs(first["x0"] - left) < 14 and len(ts) > 1:
+            roman = bool(re.fullmatch(r"[IVX]{1,4}\.?", first["text"])) and "समूह" not in txt
+            if (SERIAL_RE.match(first["text"]) or roman) and abs(first["x0"] - left) < 14 and len(ts) > 1:
                 anchors.append(dict(kind="row", cy=ln["cy"], last_cy=ln["cy"],
                                     name=[" ".join(t["text"] for t in ts[1:])]))
+            elif SERIAL_RE.match(first["text"]) and abs(first["x0"] - left) < 14 and len(ts) == 1 \
+                    and orphan and 0 < ln["cy"] - orphan[0] < 12:
+                # a lone serial, vertically centred on a name wrapped above and below it
+                anchors.append(dict(kind="row", cy=ln["cy"], last_cy=ln["cy"], name=[orphan[1]]))
+                orphan = None
             elif is_total(txt):
                 anchors.append(dict(kind="total", cy=ln["cy"], txt=txt))
             elif is_heading(txt) and "समूह" in txt and not txt.startswith("-"):
                 anchors.append(dict(kind="heading", cy=ln["cy"], txt=txt))
+            elif HEADING_RE.match(first["text"]) and abs(first["x0"] - left) < 14 and len(ts) <= 6 \
+                    and not re.search(r"लिमिटेड|लि\.|[,।]", txt):
+                # "झ. होटल एण्ड टुरिजम": a heading without "समूह" (only counts inside a table)
+                anchors.append(dict(kind="heading", cy=ln["cy"], txt=txt, soft=True))
             elif anchors and anchors[-1]["kind"] == "row" and re.match(r"-?\s*संस्थापक", txt)                     and ln["cy"] - anchors[-1]["last_cy"] < 13:
                 anchors[-1]["name"].append(txt)       # "-संस्थापक समूह" = promoter shares, part of the name
                 anchors[-1]["last_cy"] = ln["cy"]
@@ -467,20 +480,25 @@ def parse_tables(toks):
                     r"क्र\.?सं|सि\.?नं|विवरण|संख्या|मूल्य|मुल्य|जम्मा|कुल|कूल|समूह|समुह|लगानी विवरण", txt)                     and ln["cy"] - anchors[-1]["last_cy"] < 13:
                 anchors[-1]["name"].append(txt)       # name wrapped onto the next line
                 anchors[-1]["last_cy"] = ln["cy"]
+            else:
+                orphan = (ln["cy"], txt)
         slots = [a for a in anchors if a["kind"] in ("row", "total")]
         pairs = align(slots, numrows)
         for k, a in enumerate(slots):
             nr = numrows[pairs[k]]["toks"] if k in pairs else []
             a["units"] = next((to_number(t["text"]) for t in nr if col(t) == "units"), None)
             a["value"] = next((to_number(t["text"]) for t in nr if col(t) == "value"), None)
+            a["negative"] = any(t["text"].startswith("(") for t in nr)
 
         for a in anchors:
             if a["kind"] == "heading":
+                if a.get("soft") and not in_table:
+                    continue
                 if in_table and sector is not None and sector_rows:
                     close_sector([])
                 in_table = True
                 sector, sector_rows = sector_name(a["txt"]), []
-            elif a["kind"] == "row" and in_table:
+            elif a["kind"] == "row" and in_table and not a.get("negative"):   # holdings are never negative
                 nm = re.sub(r"^\d+\s+", "", " ".join(a["name"]).strip())  # 2nd digit of a split serial
                 if a["units"] is None and ("।" in nm or len(nm.split()) > 10 or a["value"] is None
                                          or re.search(r"गतेसम्म|परल|मूल्य|मुल्य|[(:]", nm)):
@@ -527,10 +545,115 @@ def parse_tables(toks):
     return rows, checks
 
 
+MARKER_TOK_RE = re.compile(r"^\(?([क-ञ]|\d{1,2})[.)]?$")
+
+
+def parse_marker_layout(toks):
+    """Citizens-style table (from Bhadra 2083): a 'क्र.सं. ... संख्या' header, then sector
+    headings '<letter> <sector> <units> <value>' that carry the sector total, unnumbered
+    company rows '<name> <units> <value>', a 'कुल' grand total. It may wrap into a
+    second column. Returns (rows, checks) like parse_tables."""
+    lines_all = group_lines(toks)
+    hdr = None
+    for ln in lines_all:
+        ts = ln["toks"]
+        if is_table_header(line_text(ts)):
+            k = next((t for t in ts if re.match(r"क्र|सि", t["text"])), None)
+            if k:
+                hdr = (k["x0"], ln["cy"])
+                break
+    if hdr is None:
+        return [], []
+
+    def nums_words(ts):
+        return [t for t in ts if is_num(t)], [t for t in ts if not is_num(t)]
+
+    # marker columns: x of single-letter markers that open a line of words + two numbers
+    xs = [hdr[0]]
+    for ln in lines_all:
+        ts = ln["toks"]
+        for i, t in enumerate(ts[:-2]):
+            starts = i == 0 or ts[i - 1]["x1"] < t["x0"] - 40     # first thing in its column
+            if starts and MARKER_TOK_RE.match(t["text"]) and not is_num(ts[i + 1]):
+                nums, words = nums_words(ts[i + 1:])
+                if len(nums) >= 2 and words:
+                    xs.append(t["x0"])
+    xs.sort()
+    cols = []
+    for x in xs:
+        if cols and x - cols[-1][-1] < 12:
+            cols[-1].append(x)
+        else:
+            cols.append([x])
+    cols = [min(c) for c in cols if len(c) >= 2 or hdr[0] in c]
+    cols = [c for c in cols if c >= hdr[0] - 12 or c // 10000 != hdr[0] // 10000]  # left of the header: not table
+    rows, checks = [], []
+    sector, sec_rows, sec_total, started, done = None, [], None, False, False
+
+    def close():
+        if sector is None:
+            return
+        got = sum(r["value"] or 0 for r in sec_rows)
+        checks.append(dict(sector=sector, rows=len(sec_rows), parsed=got, printed=sec_total,
+                           ok=None if sec_total is None else abs(got - sec_total) <= max(2, sec_total * 0.0005)))
+
+    for ci, cx in enumerate(cols):
+        right = cols[ci + 1] - 8 if ci + 1 < len(cols) else float("inf")
+        region = [t for t in toks if cx - 8 <= t["x0"] < right]
+        for ln in group_lines(region):
+            ts = ln["toks"]
+            if done:
+                break
+            if not started:
+                if (cx, ln["cy"]) == hdr or (abs(cx - hdr[0]) < 12 and abs(ln["cy"] - hdr[1]) < 3):
+                    started = True
+                continue
+            txt = line_text(ts)
+            if txt.startswith(("नोट", "द्रष्टव्य")):
+                done = True
+                break
+            nums, words = nums_words(ts)
+            if is_total(txt) and nums:
+                v = to_number(nums[-1]["text"])
+                close()
+                sector, sec_rows, sec_total = None, [], None
+                all_sum = sum(r["value"] or 0 for r in rows)
+                checks.append(dict(sector="GRAND TOTAL", rows=len(rows), parsed=all_sum, printed=v,
+                                   ok=abs(all_sum - v) <= max(2, v * 0.0005)))
+                done = True
+                break
+            if len(nums) < 2 or not words:
+                continue
+            units, value = to_number(nums[-2]["text"]), to_number(nums[-1]["text"])
+            if MARKER_TOK_RE.match(ts[0]["text"]) and len(ts) > 3:
+                close()
+                head = " ".join(t["text"] for t in ts[1:] if not is_num(t))
+                sector, sec_rows, sec_total = sector_name(head), [], value
+                continue
+            nm = clean_name(" ".join(t["text"] for t in words))
+            r = dict(sector=sector or infer_sector(nm), inferred=not sector, name_np=nm,
+                     units=units, value=value)
+            rows.append(r)
+            sec_rows.append(r)
+        if done:
+            break
+    if not done:
+        close()
+    return rows, checks
+
+
+def better(a, b):
+    """a (the usual parse) unless only b's rows add up to a printed grand total."""
+    def gt_ok(p):
+        return bool(p[0]) and any(c["sector"] == "GRAND TOTAL" and c["ok"] for c in p[1])
+    return b if gt_ok(b) and not gt_ok(a) else a
+
+
 # ---------------------------------------------------------------------------
 # Names
 # ---------------------------------------------------------------------------
 def clean_name(s):
+    s = re.sub("[\U000E0100-\U000E01EF\uFE00-\uFE0F\u200B\uFEFF]", "", s)     # invisible selectors
     s = re.split(r"\s(?:योजना व्यवस्थापक|योजना ग्लोबल|कोष प्र[वब]र्द्धक|पोष्ट बक्स|फोन|E-mail)", s)[0]  # letterhead
     s = " ".join(w for w in s.split() if not re.search(r"[A-Za-z_]", w))     # unconverted junk
     s = re.split(r"\s(?:\(?[क-ह]\)?\.?\s)?\S*समु?ूह", s)[0]                     # a glued-on heading
@@ -569,23 +692,56 @@ GT_SECTOR = {"Non Life Insurance": "Non-Life Insurance", "Hydro Power": "Hydropo
              "Hotels And Tourism": "Hotels & Tourism", "Mutual Fund": "Mutual Funds"}
 
 
+class Names(dict):
+    """skeleton -> (english, symbol, sector); .alts keeps every spelling of a skeleton that
+    two companies share ("महिला" and "महुली" both reduce to महल...)."""
+    alts = {}
+
+    def best(self, sk, name_np):
+        alts = self.alts.get(sk)
+        if not alts:
+            return self.get(sk)
+        from rapidfuzz import fuzz
+        t = clean_name(name_np)
+        return max(alts, key=lambda a: fuzz.ratio(t, a[0]))[1]
+
+
 def load_names():
     """skeleton -> (english, symbol, sector). Ground truth first, then company_names.csv."""
     import json
-    m = {}
+    m, every = Names(), {}
     if GROUND_TRUTH.exists():
         for c in json.loads(GROUND_TRUTH.read_text("utf-8"))["companies"]:
-            m.setdefault(skeleton(c["name_np"]),
-                         (c["name_en"], c["symbol"], GT_SECTOR.get(c["sector_en"], c["sector_en"])))
+            v = (c["name_en"], c["symbol"], GT_SECTOR.get(c["sector_en"], c["sector_en"]))
+            m.setdefault(skeleton(c["name_np"]), v)
+            every.setdefault(skeleton(c["name_np"]), []).append((clean_name(c["name_np"]), v))
     if NAMES_CSV.exists():
         with NAMES_CSV.open(encoding="utf-8-sig") as f:
             for r in csv.DictReader(f):
-                m.setdefault(skeleton(r["nepali"]), (r["english"], r.get("symbol", ""), ""))
+                v = (r["english"], r.get("symbol", ""), "")
+                m.setdefault(skeleton(r["nepali"]), v)
+                every.setdefault(skeleton(r["nepali"]), []).append((clean_name(r["nepali"]), v))
+    m.alts = {k: a for k, a in every.items() if len({v[1] for _, v in a if v[1]}) > 1}
     return m
 
 
 def lookup(names, name_np):
-    return names.get(skeleton(name_np))
+    sk = skeleton(name_np)
+    return names.best(sk, name_np) if isinstance(names, Names) else names.get(sk)
+
+
+PROMOTER_RE = re.compile(r"संस्थापक|सस्ंथापक|संथापक|प्रमोटर|प्रवर्द्धक|प्रबर्द्धक")
+
+
+def lookup_row(names, r):
+    """lookup() for a parsed row: under a promoter heading the shares are promoter shares
+    even when the name itself doesn't say so."""
+    if (PROMOTER_RE.search(r.get("sector") or "") or r.get("sector") == "Promoter Shares") \
+            and not PROMOTER_RE.search(r["name_np"]):
+        hit = lookup(names, r["name_np"] + " संस्थापक")
+        if hit:
+            return hit
+    return lookup(names, r["name_np"])
 
 
 _TR = {**dict(zip("अआइईउऊऋएऐओऔ", ["a", "aa", "i", "ee", "u", "oo", "ri", "e", "ai", "o", "au"])),
@@ -669,7 +825,7 @@ def write_excel(sym, month_label, rows, checks, source, names):
     ws["A1"].font = Font(bold=True, size=13)
     for n, r in enumerate(rows, 1):
         own = (r.get("english", ""), r.get("symbol", ""), r.get("gt_sector", ""))
-        eng, symb, gsec = own if r.get("symbol") else (lookup(names, r["name_np"]) or own)  # OCR rows: keep their match
+        eng, symb, gsec = own if r.get("symbol") else (lookup_row(names, r) or own)  # OCR rows: keep their match
         sec = gsec if (r.get("inferred") and gsec) else r["sector"]
         ws.append([n, sec, eng or transliterate(r["name_np"]), symb, r["name_np"],
                    r["units"], r["value"], round((r["value"] or 0) / total * 100, 2)]
@@ -745,7 +901,7 @@ def main():
         if f.suffix.lower() == ".pdf":
             toks = tokens_from_pdf(f)
             if len(toks) > 200:
-                rows, checks = parse_tables(toks)
+                rows, checks = better(parse_tables(toks), parse_marker_layout(toks))
         if not rows:
             t = load_transcribed(month_dir, sym)
             if t is None:
@@ -756,7 +912,7 @@ def main():
                 if r.get("english") and lookup(names, r["name_np"]) is None:
                     names[skeleton(r["name_np"])] = (r["english"], r.get("symbol", ""), "")
         for r in rows:
-            if lookup(names, r["name_np"]) is None:
+            if lookup_row(names, r) is None:
                 missing[norm_np(r["name_np"])] += 1
         if args.dump_names:
             continue
