@@ -434,8 +434,14 @@ def finetune(epochs=3, batch=64, lr=5e-4, holdout=None, old_sample=15000, scan_w
     import torch.nn.functional as F
     from ocr_holdings import HOLDOUT
     holdout = set(holdout or HOLDOUT)
-    d = np.load(CACHE / "scan_crops.npz", allow_pickle=True)
-    scans = list(zip(d["imgs"], d["labels"], d["funds"]))
+    scans, months = [], []
+    for f in sorted(CACHE.glob("scan_crops_*.npz")):         # every harvested month
+        d = np.load(f, allow_pickle=True)
+        scans += list(zip(d["imgs"], d["labels"], d["funds"]))
+        months.append(f.stem.replace("scan_crops_", ""))
+    if not scans:
+        sys.exit("no harvested crops: run  python -X utf8 ocr_holdings.py --harvest --month <month>  first")
+    print(f"harvested months: {', '.join(months)}", flush=True)
     test = [(i, l) for i, l, f in scans if f in holdout]
     pool = [(i, l) for i, l, f in scans if f not in holdout]
     random.seed(3)
@@ -450,9 +456,9 @@ def finetune(epochs=3, batch=64, lr=5e-4, holdout=None, old_sample=15000, scan_w
           f"({', '.join(sorted(holdout))}); {old_sample} original samples", flush=True)
     model = make_model()
     model.load_state_dict(torch.load(MODEL_PATH, map_location="cpu"))
-    backup = CACHE / "number_crnn_before_finetune.pt"
-    if not backup.exists():
-        shutil.copy(MODEL_PATH, backup)
+    import time
+    backup = CACHE / f"number_crnn_before_finetune_{time.strftime('%Y%m%d-%H%M')}.pt"
+    shutil.copy(MODEL_PATH, backup)                            # each fine-tune keeps the model it started from
     def scores():
         return evaluate(model, val_scan), evaluate(model, val_old), evaluate(model, test)
     vs, vo, te = scores()

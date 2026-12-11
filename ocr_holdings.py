@@ -49,9 +49,17 @@ def page_images(path):
     path = Path(path)
     if path.suffix.lower() in (".jpg", ".jpeg", ".png"):
         img = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
+        if img is None:
+            raise ValueError(f"can't read image {path.name}")
+        if img.dtype != np.uint8:                                     # 16-bit scans
+            img = (img / 257).astype(np.uint8)
+        if img.ndim == 3 and img.shape[2] == 2:                       # grey + alpha
+            img = np.dstack([img[:, :, 0]] * 3 + [img[:, :, 1]])
         if img.ndim == 3 and img.shape[2] == 4:                       # transparent PNG
             a = img[:, :, 3:4].astype(np.float32) / 255
             img = (img[:, :, :3] * a + 255 * (1 - a)).astype(np.uint8)
+        if img.ndim == 2:                                             # greyscale scan
+            img = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
         if img.shape[1] < 1500:                                       # small copies: text ~13 px
             img = cv2.resize(img, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
         return [img]
@@ -692,7 +700,9 @@ def drop_fillers(t):
     def sk(w):
         return E._SKEL_DROP.sub("", w).translate(E._SKEL_MAP)
     fill = [sk(f) for f in E._FILLER if len(sk(f)) >= 3]
-    keep = [w for w in t.split() if len(sk(w)) < 3 or max(fuzz.ratio(sk(w), f) for f in fill) < 75]
+    # a filler misspelt keeps about its length: "स्वस्तिक" (सबसतक) is not "संस्था" (ससत)
+    keep = [w for w in t.split() if len(sk(w)) < 3
+            or not any(fuzz.ratio(sk(w), f) >= 75 and len(sk(w)) <= len(f) + 1 for f in fill)]
     return " ".join(keep)
 
 
@@ -704,7 +714,7 @@ def company_candidates(text, limit=8, cutoff=45):
     if len(t) < 4:
         return []
     sk = E.skeleton(t)
-    hit = names.get(sk)
+    hit = names.best(sk, t) if isinstance(names, E.Names) else names.get(sk)
     out, seen = [], set()
     if hit:
         out.append((*hit, 100.0))
@@ -714,8 +724,11 @@ def company_candidates(text, limit=8, cutoff=45):
         return out
     promoter = "#P" in sk
     for b, score, _ in process.extract(base, bases, scorer=fuzz.ratio, limit=limit, score_cutoff=cutoff):
-        cands = keys[b]
-        v = next((v for k, v in cands if ("#P" in k) == promoter), cands[0][1])
+        cands = [c for c in keys[b] if ("#P" in c[0]) == promoter] or keys[b]
+        rn = re.search(r"#r\d+", sk).group()    # same letters, र count decides: NICL vs NRIC
+        v = next((v for k, v in cands if rn in k), cands[0][1])
+        if hit and b == base:
+            continue                             # the exact hit already chose among these
         if v[1] not in seen:
             seen.add(v[1])
             out.append((*v, float(score)))
@@ -737,13 +750,16 @@ def price_ok(units, value):
     return abs(units * p - value) <= 1.0 + 1e-6
 
 
-def ref_prices():
-    """symbol -> price per unit, from the fund workbooks already built from text PDFs."""
+def ref_prices(month_label=None):
+    """symbol -> price per unit that month, from the fund workbooks built from text PDFs
+    (prices move month to month, so only the same month's sheet counts)."""
     from openpyxl import load_workbook
     prices = collections.defaultdict(list)
     for f in E.OUT.glob("*_holdings.xlsx"):
         wb = load_workbook(f, read_only=True)
-        ws = wb.worksheets[0]
+        if month_label is not None and month_label not in wb.sheetnames:
+            continue
+        ws = wb[month_label] if month_label is not None else wb.worksheets[0]
         src = next((r[0] for r in ws.iter_rows(max_row=3, values_only=True)
                     if r[0] and str(r[0]).startswith("Source:")), "")
         if "OCR" in str(src):
@@ -823,9 +839,17 @@ def match_row(txt, units_it, value_it, sector, ref):
     pmap = name_index()[3]
     cands = company_candidates(txt)
     top = max((c[3] for c in cands), default=0)
+    txt_digits = re.findall(r"\d+", E.nep_digits_to_ascii(txt))
+    def num_of(sym):
+        d = re.findall(r"\d+", sym)
+        return d[-1] if d else None
+    # "... फण्ड १" is fund 1, not fund 2: when one candidate's number is in the text, the others lose
+    num_hit = any(num_of(c[1]) in txt_digits for c in cands if num_of(c[1]))
     for eng, sym, sec, fz in cands:
         if promoter and sym in pmap:
             eng, sym = pmap[sym][0], pmap[sym][1]      # the promoter line of that company
+        if num_hit and num_of(sym) and num_of(sym) not in txt_digits:
+            fz -= 30
         p = ref.get(sym)
         nb = choose_numbers(units_it, value_it, p)
         u, v = nb[1], nb[2]
@@ -834,7 +858,8 @@ def match_row(txt, units_it, value_it, sector, ref):
                          and (not promoter or "promoter" in eng.lower()))
         if not promoter and "promoter" in eng.lower() and not price_hit:
             continue                             # promoter shares: under their heading, or by price
-        same_sector = bool(close and sector and sec and sec == sector)
+        # a promoter row's heading names the ordinary shares' sector: no bonus for those
+        same_sector = bool(close and sector and sec and sec == sector and not promoter)
         score = fz + (12 if same_sector else 0) + (25 if price_hit else 0)
         if fz < 72 and not (fz >= 50 and (price_hit or same_sector)):
             continue
@@ -1369,6 +1394,7 @@ def printed_label(reading, true):
 def harvest(month_dir, syms):
     from rapidfuzz.distance import Levenshtein
     imgs_out, labels, funds, wrong = [], [], [], 0
+    ref = ref_prices(f"{month_dir.split('_')[1]} {month_dir[:4]}")
     for sym in syms:
         files = list((E.REPORTS / month_dir).glob(f"{sym}.*"))
         if not files or not image_report(files[0]):
@@ -1379,7 +1405,7 @@ def harvest(month_dir, syms):
         pages = ocr_report(files[0], month_dir, sym)
         images = page_images(files[0])
         read_numbers(pages, images)
-        rows, _ = parse(pages, ref_prices())
+        rows, _ = parse(pages, ref)
         count = collections.Counter(r["symbol"] for r in rows)
         it_page = {}
         for k, page in enumerate(pages):
@@ -1411,7 +1437,7 @@ def harvest(month_dir, syms):
         print(f"{sym:<9} {n} crops", flush=True)
     import ocr_digits as D
     D.CACHE.mkdir(parents=True, exist_ok=True)
-    out = D.CACHE / "scan_crops.npz"
+    out = D.CACHE / f"scan_crops_{month_dir}.npz"               # one file per month; finetune reads all
     np.savez_compressed(out, imgs=np.array(imgs_out, dtype=object), labels=np.array(labels),
                         funds=np.array(funds))
     print(f"{len(labels)} crops ({wrong} the reader got wrong) from {len(set(funds))} funds -> {out}")
@@ -1438,7 +1464,10 @@ def main():
     if args.harvest:
         harvest(month_dir, syms)
         return
-    ref = ref_prices()
+    ref = ref_prices(label)
+    if not ref:
+        print(f"note: no text-PDF workbooks for {label} yet; run extract_holdings.py --month {month_dir} "
+              "first for price checks")
     corrections = load_corrections(month_dir)
     made = 0
     for sym in syms:
