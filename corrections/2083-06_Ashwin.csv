@@ -1,0 +1,32 @@
+﻿fund,action,row_symbol,symbol,company,sector,units,value,ocr_units,ocr_value
+CSY,fix,APHL,APHL,Appolo Hydropower Limited,,893.0,525530.5,76893.0,525531.0
+CSY,add,,MEN,Mountain Energy Nepal Limited,Hydropower,29720.0,19942120.0,,
+CSY,drop,CMF2,,,,,,0,605.0
+GIBF1,fix,BJHL,BJHL,Bhujung Hydropower Limited,,789.0,442629.0,37847.0,442629.0
+GIBF1,fix,SAHAS,SAHAS,Sahas Urja Limited,,37847.0,26492900.0,0,26492900.0
+GSY,add,,PRIN,Prabhu Insurance,Non-Life Insurance,51645.0,30728775.0,,
+H8020,fix,SWASTIK,SWASTIK,Swastik Laghubitta Bittiya Sanstha Limited,,7.0,11389.7,0,11389.7
+MMF1,fix,SWASTIK,SWASTIK,Swastik Laghubitta Bittiya Sanstha Limited,,71.0,115524.1,0,115524.0
+NBF2,fix,NLG,NLG,Nlg Insurance,,2.0,1017.0,0,1017.0
+NIBLGF,fix,PCIL,PCIL,Palpa Cement Industries Limited,,1660.0,993676.0,20.0,999100.0
+NIBLGF,fix,UNL,UNL,Unilever Nepal,,20.0,999100.0,1660.0,993676.0
+NICBF,fix,MEN,MEN,Mountain Energy Nepal Limited,,5000.0,3355000.0,0,3355000.0
+NICFC,fix,PPL,PPL,Peoples Power Limited,,2.0,637.0,0,637.0
+NICGF2,fix,ADBL,ADBL,Agriculture Development Bank,,33999.0,11535860.7,0,33999.0
+NICGF2,fix,EBL,EBL,Everest Bank,,10000.0,7190000.0,11535861.0,7190000.0
+NICGF2,fix,SNORL,SNORL,Snow Rivers Limited,,323.0,265506.0,7.0,265506.0
+NICGF2,add,,SKBBL,Sana Kisan Bikas Bank,Microfinance,35000.0,26600000.0,,
+NSY,fix,ADBL,ADBL,Agriculture Development Bank,,123901.0,42039609.3,205062.0,76330132.0
+NSY,relabel,GASY,GSYA,Garima Subarna Yojana,,250000.0,2482500.0,250000.0,2482500.0
+NSY,add,,SADBL,Shangrila Development Bank,Development Banks,81161.0,34290522.5,,
+RMF1,drop,RMF1,,,,,,0,2.33
+RMF2,fix,SAPIL,SAPIL,Sarvottam Paints Industries Limited,,537.0,606595.2,537.0,606590.2
+RMF2,drop,RMF1,,,,,,0,133.0
+RSY2,fix,CHCL,CHCL,Chilime Hydropower,,76944.0,25907044.8,76040.0,25907044.8
+RSY2,fix,ICFC,ICFC,ICFC Finance,,4142.0,2551472.0,20.0,2551472.0
+RSY2,fix,KSBBL,KSBBL,Kamana Sewa Bikas Bank Limited,,31350.0,14919465.0,0,14919465.0
+RSY2,fix,SHPC,SHPC,Sanima Mai Hydropower,,27140.0,14519900.0,0,14519900.0
+RSY2,fix,SIFC,SIFC,Shree Investment Finance,,11840.0,5529280.0,0,5529280.0
+SBCF,fix,NICA,NICA,NIC Asia Bank,,100000.0,32090000.0,0,100000.0
+SBCF,fix,SWBBLP,SWBBLP,Swabalamban Bikas Bank Promoter,,62489.0,50341138.0,0,62489.0
+SBCF,fix,YMHL,YMHL,Yambaling Hydropower Limited,,1329.0,596721.0,0,1329.0

@@ -1,22 +1,19 @@
 ﻿fund,action,row_symbol,symbol,company,sector,units,value,ocr_units,ocr_value
 CSY,fix,ADBL,ADBL,Agriculture Development Bank,,19296.0,6464160.0,141484.0,67186761.0
-CSY,fix,PMHPL,PMHPL,Panchakanya Mai Hydropower,,30126.0,9218556.0,30126.0,2218556.0
 CSY,add,,HDHPC,Himal Dolakha Hydropower Company Limited,Hydropower,75569.0,16194436.7,,
+HLICF,fix,NICL,NICL,Nepal Insurance,,26886.0,11749182.0,26886.0,1749182.0
 LSH12,relabel,UMHL,UMRH,United IDI Mardi RB Hydropower Limited,Hydropower,42260.0,21514566.0,42260.0,21514566.0
-LSH12,relabel,RAWA,HIDCLP,Hydorelectricity Investment and Development Company Limited Promoter,,51325.0,9623437.5,51325.0,9623437.5
+LSH12,relabel,MDB,HIDCLP,Hydorelectricity Investment and Development Company Limited Promoter,,51325.0,9623437.5,51325.0,9623437.5
 LUK,fix,GILB,GILB,Global IME Laghubitta Bittiya Sanstha ,,5878.0,6606872.0,0,6606872.0
 LUK,fix,SADBL,SADBL,Shangrila Development Bank,,22356.0,8817206.4,46280.0,20300726.4
 LUK,relabel,SAPDBL,DDBL,Deprosc Laghubitta,Microfinance,17832.0,15510273.6,17832.0,15510273.6
 LUK,add,,KSBBL,Kamana Sewa Bikas Bank Limited,Development Banks,23924.0,11483520.0,,
 NIBLGF,fix,PCIL,PCIL,Palpa Cement Industries Limited,,1660.0,1005794.0,20.0,972000.0
 NIBLGF,fix,UNL,UNL,Unilever Nepal,,20.0,972000.0,1660.0,1005794.0
-NIBLGF,relabel,ALBSL,SWASTIK,Swastik Laghubitta Bittiya Sanstha Limited,Microfinance,75.0,122407.5,75.0,122408.0
-NIBLSTF,relabel,ALBSL,SWASTIK,Swastik Laghubitta Bittiya Sanstha Limited,Microfinance,65.0,106086.5,65.0,106087.0
 NIBLSTF,add,,BGWT,Bhagawati Hydropower Development Company Limited,Hydropower,1.0,507.0,,
 NICBF,fix,NIBLSTF,NIBLSTF,NIBL Stable Fund,,1000000.0,8830000.0,4925000.0,8830000.0
 NICBF,add,,NMBMF,NMB Microfinance,Microfinance,8132.0,4911728.0,,
 NICBF,add,,SEF2,Siddhartha Equity Fund 2,Mutual Funds,500000.0,4925000.0,,
-NICFC,fix,ADBL,ADBL,Agriculture Development Bank,,85000.0,28475000.0,0,85000.0
 NICFC,fix,PPL,PPL,Peoples Power Limited,,2.0,634.0,0,634.0
 NICFC,fix,SNORL,SNORL,Snow Rivers Limited,,292.0,236520.0,0,292.0
 NICFC,relabel,MKHC,YMHL,Yambaling Hydropower Limited,Hydropower,687.0,306333.3,687.0,306333.0
@@ -24,23 +21,24 @@ NICFC,relabel,SPL,SMHL,Super Madi Hydropower Limited,Hydropower,10000.0,4900000.
 NICFC,add,,CBBL,Chhimek Laghubitta Bikas Bank,Microfinance,17502.0,17225468.4,,
 NICFC,add,,SALICO,Sagarmatha Lumbini Insurance Co. Limited,Non-Life Insurance,43975.0,22867000.0,,
 NICGF2,fix,ALICL,ALICL,Asian Life Insurance,,94911.0,39862620.0,0,39862620.0
-NICGF2,relabel,MKHC,YMHL,Yambaling Hydropower Limited,Hydropower,762.0,339775.8,762.0,339776.0
 NICGF2,add,,NGPL,Ngadi Group Power Ltd.,Hydropower,15000.0,5983500.0,,
 NICGF2,add,,OHL,Oriental Hotels,Hotels & Tourism,3730.0,2398390.0,,
 NICGF2,add,,SPIL,Siddhartha Premier Insurance Limited,Non-Life Insurance,61871.0,37722748.7,,
+NICGF2,add,,YMHL,Yambaling Hydropower Limited,Hydropower,762.0,339775.8,,
+NICGF2,drop,MKHC,,,,,,769.0,539776.0
+NICSF,fix,KSY,KSY,Kumari Sabal Yojana,,500000.0,4650000.0,0,4650000.0
 NICSF,fix,MBL,MBL,Machhapuchhre Bank,,154570.0,41424760.0,0,41424760.0
-NICSF,fix,SIPD,SIPD,Shikhar Power Development Limited,,732.0,364536.0,1699.0,1172610.0
+NICSF,fix,NRIC,NRIC,Nepal Reinsurance Company Limited,,6000.0,5220000.0,6000.0,522000000.0
+NICSF,fix,SIPD,SIPD,Shikhar Power Development Limited,,732.0,364536.0,732.0,365503.0
 NICSF,add,,NLICL,National Life Insurance,Life Insurance,87975.0,51025500.0,,
 NICSF,add,,SALICO,Sagarmatha Lumbini Insurance Co. Limited,Non-Life Insurance,110500.0,57460000.0,,
 NICSF,add,,SNORL,Snow Rivers Limited,Hydropower,299.0,242190.0,,
 NICSF,add,,TPKHL,Taksar Pikhuwa Khola Hydropower Limited ,Hydropower,967.0,408074.0,,
-NMBHF2,relabel,MSLB,MLBSL,Mahila Lagubitta Bittiya Sanstha Limited,,26928.0,27197280.0,26928.0,27197280.0
 NSIF2,fix,UNL,UNL,Unilever Nepal,,803.0,39025800.0,0,39025800.0
 NSY,fix,ADBL,ADBL,Agriculture Development Bank,,128901.0,43181835.0,210062.0,75191733.0
 NSY,relabel,GASY,GSYA,Garima Subarna Yojana,,250000.0,2482500.0,250000.0,2472500.0
 NSY,add,,SADBL,Shangrila Development Bank,Development Banks,81161.0,32009898.4,,
-RMF2,drop,RMF1,,,,,,0,1.33
+RMF2,drop,RMF1,,,,,,0,133.0
 RSY,fix,ILI,ILI,IME Life Insurance Company Limited,,30233.0,13302520.0,233.0,13302520.0
 RSY,fix,NLICL,NLICL,National Life Insurance,,32223.0,18689340.0,223.0,18689340.0
-RSY,relabel,ALBSL,SWASTIK,Swastik Laghubitta Bittiya Sanstha Limited,Microfinance,2419.0,3948049.9,2419.0,3948049.9
 RSY,add,,NLG,Nlg Insurance,Non-Life Insurance,25326.0,12865608.0,,
