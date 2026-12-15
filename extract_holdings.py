@@ -156,19 +156,32 @@ def tokens_from_pdf(path):
         for pno, page in enumerate(doc):
             words = raw_words(page)
             kinds = font_kinds(words)
+            has_preeti = "preeti" in kinds.values()
+            prev = None
             for w in words:
                 raw = w["raw"]
-                if re.match(r"^[\d,.=]+$", raw) and re.search(r"\d", raw):
+                number = bool(re.match(r"^[\d,.=]+$", raw) and re.search(r"\d", raw))
+                if number:
                     text = raw.replace("=", ".")          # a number, whatever the font
-                elif kinds[w["font"]] == "preeti":
+                elif kinds[w["font"]] == "preeti" or kinds[w["font"]] == "num" and has_preeti \
+                        and re.search(r"[A-Za-z]", raw):
+                    # (a Preeti "NUM" font also draws the odd letter: "g" = न)
                     text = nep_digits_to_ascii(to_unicode(raw))
                 else:
                     text = raw
                 if not text.strip():
                     continue
-                toks.append(dict(text=text, x0=w["x0"] + pno * 10000, x1=w["x1"] + pno * 10000,
-                                 top=w["top"], bottom=w["bottom"], size=w["size"],
-                                 cy=(w["top"] + w["bottom"]) / 2))
+                if prev is not None and not number and not prev["_number"] \
+                        and abs(w["top"] - prev["top"]) < 1.5 and 0 <= w["x0"] - prev["_x1"] < 0.8:
+                    prev["text"] += text                  # one word drawn in two fonts: "न" + "ेपाल"
+                    prev["x1"], prev["_x1"] = w["x1"] + pno * 10000, w["x1"]
+                    continue
+                prev = dict(text=text, x0=w["x0"] + pno * 10000, x1=w["x1"] + pno * 10000,
+                            top=w["top"], bottom=w["bottom"], size=w["size"],
+                            cy=(w["top"] + w["bottom"]) / 2, _number=number, _x1=w["x1"])
+                toks.append(prev)
+    for t in toks:
+        del t["_number"], t["_x1"]
     return toks
 
 
@@ -322,6 +335,9 @@ def infer_sector(name):
     return "Others"
 
 
+EXPENSE_RE = re.compile(r"(शुल्क|खर्च|आम्दानी|आय)\s*$")   # income-statement lines, not holdings
+
+
 def unlabeled_sector_start(lines, left, limit):
     for k in range(min(limit, len(lines))):
         if not is_total(line_text(lines[k]["toks"])):
@@ -337,7 +353,7 @@ def unlabeled_sector_start(lines, left, limit):
             # holdings rows: whole-number units, then value (NAV-statement rows have two amounts)
             negative = any(t["text"].startswith("(") for t in ntoks)    # "(6,829,746)": a NAV line
             if SERIAL_RE.match(ts[0]["text"]) and abs(ts[0]["x0"] - left) < 14 and len(nums) >= 2 \
-                    and not negative and "." not in ntoks[-2]["text"] and nums[-2] and 1.5 < nums[-1] / nums[-2] < 50000:
+                    and not negative and not EXPENSE_RE.search(line_text(ts)) and "." not in ntoks[-2]["text"] and nums[-2] and 1.5 < nums[-1] / nums[-2] < 50000:
                 vals.append(nums[-1])
                 j -= 1
             else:
@@ -441,7 +457,9 @@ def parse_tables(toks):
             return None
 
         numtoks = [t for t in region if col(t)]
-        texttoks = [t for t in region if not col(t)]
+        # ". 40" split off a value's decimals lands right of the units column: not text
+        texttoks = [t for t in region if not col(t) and not (
+            re.fullmatch(r"[.\d]+", t["text"]) and t["x0"] > (units_x or value_x) - 10)]
         numrows = group_lines(numtoks)
         tlines = group_lines(texttoks)
 
@@ -450,7 +468,10 @@ def parse_tables(toks):
         for ln in tlines:
             ts = ln["toks"]
             while ts and (re.fullmatch(r"[-–—।|:]+", ts[0]["text"]) or
-                          ts[0]["x0"] < left - 10 and not HEADING_RE.match(ts[0]["text"])):
+                          ts[0]["x0"] < left - 10 and not HEADING_RE.match(ts[0]["text"]) or
+                          # a bit of the neighbouring column's text, wholly left of the serials
+                          ts[0]["x1"] <= left + 1 and len(ts) > 1 and not SERIAL_RE.match(ts[0]["text"])
+                          and not HEADING_RE.match(ts[0]["text"]) and not is_num(ts[0])):
                 ts = ts[1:]                         # strays from the neighbouring column
             if not ts:
                 continue
@@ -504,6 +525,8 @@ def parse_tables(toks):
                                          or re.search(r"गतेसम्म|परल|मूल्य|मुल्य|[(:]", nm)):
                     continue                    # a numbered footnote, not a holding
                 nm = clean_name(nm)
+                if EXPENSE_RE.search(nm):
+                    continue                    # "योजना व्यवस्थापक शुल्क": a fee line of the income statement
                 r = dict(sector=sector or infer_sector(nm), inferred=not sector, name_np=nm,
                          units=a["units"], value=a["value"])
                 rows.append(r)
@@ -631,6 +654,8 @@ def parse_marker_layout(toks):
                 sector, sec_rows, sec_total = sector_name(head), [], value
                 continue
             nm = clean_name(" ".join(t["text"] for t in words))
+            if EXPENSE_RE.search(nm):
+                continue
             r = dict(sector=sector or infer_sector(nm), inferred=not sector, name_np=nm,
                      units=units, value=value)
             rows.append(r)
@@ -657,6 +682,7 @@ def clean_name(s):
     s = re.split(r"\s(?:योजना व्यवस्थापक|योजना ग्लोबल|कोष प्र[वब]र्द्धक|पोष्ट बक्स|फोन|E-mail)", s)[0]  # letterhead
     s = " ".join(w for w in s.split() if not re.search(r"[A-Za-z_]", w))     # unconverted junk
     s = re.split(r"\s(?:\(?[क-ह]\)?\.?\s)?\S*समु?ूह", s)[0]                     # a glued-on heading
+    s = re.sub(r"\s+\.\d+$", "", s)                                              # "... लिमिटेड .00"
     return re.sub(r"\s+", " ", s).strip(" -–,")
 
 
