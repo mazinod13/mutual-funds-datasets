@@ -1,0 +1,33 @@
+﻿fund,action,row_symbol,symbol,company,sector,units,value,ocr_units,ocr_value
+GIBF1,fix,NICGF2,NICGF2,NIC ASIA Growth Fund-2,,250000.0,2375000.0,0,2375000.0
+GIBF1,fix,PCBL,PCBL,Prime Commercial Bank,,35100.0,8490690.0,35100.0,8490.0
+HLICF,fix,SARBTM,SARBTM,Sarbottam Cement Limited,,27866.0,22150683.4,27866.0,22050683.0
+KDBY,fix,KAHL,KAHL,Kalanga Hydro Limited ,,2964.0,1588704.0,0,2964.0
+KDBY,fix,SICL,SICL,Shikhar Insurance,,32980.0,20216740.0,0,32980.0
+LUK,fix,GILB,GILB,Global IME Laghubitta Bittiya Sanstha ,,5878.0,6663888.6,0,6663888.6
+LUK,fix,HFIN,HFIN,Hotel Forest Inn Limited,,1387.0,943160.0,0,1387.0
+LUK,add,,APHL,Appolo Hydropower Limited,Hydropower,295.0,237475.0,,
+LUK,add,,BJHL,Bhujung Hydropower Limited,Hydropower,347.0,241512.0,,
+MMF1,fix,SWASTIK,SWASTIK,Swastik Laghubitta Bittiya Sanstha Limited,,71.0,142000.0,0,142000.0
+MMF1,drop,SAIL,,,,,,0,0
+MNMF1,fix,NIMB,NIMB,Nepal Investment Mega Bank Limited,,19100.0,3703490.0,0,19100.0
+MNMF1,add,,HFIN,Hotel Forest Inn Limited,Hotels & Tourism,10526.0,7157680.0,,
+NBF2,fix,NTC,NTC,Nepal Doorsanchar Company,,6000.0,5298000.0,6000.0,298000.0
+NIBLGF,fix,PCIL,PCIL,Palpa Cement Industries Limited,,1660.0,1060740.0,20.0,948000.0
+NIBLGF,fix,SWASTIK,SWASTIK,Swastik Laghubitta Bittiya Sanstha Limited,,75.0,150000.0,0,150000.0
+NIBLGF,fix,UNL,UNL,Unilever Nepal,,20.0,948000.0,1660.0,1060740.0
+NIBLSTF,add,,BGWT,Bhagawati Hydropower Development Company Limited,Hydropower,1.0,514.1,,
+NICFC,fix,SHIVM,SHIVM,Shivam Cements Ltd,,26008.0,16411048.0,0,16411048.0
+NICFC,fix,SHPC,SHPC,Sanima Mai Hydropower,,5000.0,2475500.0,0,2475500.0
+NICSF,fix,MLBL,MLBL,Mahalaxmi Bikas Bank Limited,,101000.0,35350000.0,0,101000.0
+NICSF,fix,NIBLSTF,NIBLSTF,NIBL Stable Fund,,3000000.0,25710000.0,0,3000000.0
+NICSF,fix,NMBHF2,NMBHF2,NMB Hybrid Fund L- II,,1000000.0,9650000.0,25710000.0,9650000.0
+NICSF,add,,NBL,Nepal Bank,Commercial Banks,121000.0,32645800.0,,
+NICSF,add,,SALICO,Sagarmatha Lumbini Insurance Co. Limited,Non-Life Insurance,110500.0,64974000.0,,
+NICSF,add,,SNORL,Snow Rivers Limited,Hydropower,299.0,267605.0,,
+NICSF,add,,SPIL,Siddhartha Premier Insurance Limited,Non-Life Insurance,89865.0,62599959.0,,
+NSY,fix,SHINE,SHINE,Shine Resunga Development Bank,,57498.0,23855920.2,128659.0,53280994.0
+NSY,relabel,GASY,GSYA,Garima Subarna Yojana,,250000.0,2447500.0,250000.0,2447500.0
+NSY,add,,SADBL,Shangrila Development Bank,Development Banks,71161.0,29425073.5,,
+RSY2,fix,SALICO,SALICO,Sagarmatha Lumbini Insurance Co. Limited,,13802.0,8115576.0,0,13802.0
+SFMF,fix,NMB,NMB,NMB Bank,,78502.0,19060285.6,0,78502.0
