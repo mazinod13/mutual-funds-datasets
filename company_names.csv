@@ -1,7 +1,7 @@
-﻿nepali,english,symbol,source
-0 स्नो रिभर्स लिमिटेड,Snow Rivers Limited,SNORL,ground_truth
-2 रिज लाइन इनर्जी लिमिटेड,Ridge Line Energy Limited,RLEL,ground_truth
-3 साहस उर्जा लिमिटेड,Sahas Urja Limited,SAHAS,ground_truth
+nepali,english,symbol,source
+स्नो रिभर्स लिमिटेड,Snow Rivers Limited,SNORL,ground_truth
+रिज लाइन इनर्जी लिमिटेड,Ridge Line Energy Limited,RLEL,ground_truth
+साहस उर्जा लिमिटेड,Sahas Urja Limited,SAHAS,ground_truth
 अपर तामाकोशी हाइड्रोपावर लिमिटेड,Upper Tamakoshi Hydropower Ltd,UPPER,ground_truth
 अपर तामाकोशी हाईड्रोपावर लिमिटेड,Upper Tamakoshi Hydropower Ltd,UPPER,ground_truth
 अपर सोलु हाइड्रो इलेक्ट्रिक कम्पनी लिमिटेड,Upper Solu Hydro Electric Company Limited,USHEC,ground_truth
@@ -633,3 +633,10 @@
 सिद्धाथ इन्भेष्टमेण्ट ग्रोव्थ स्किम 3,Siddhartha Investment Growth Scheme 3,SIGS3,api match 2083-06
 स्वरोगजर लघुवित्त वित्तिय संस्था लिमिटेड,Swarojgar Laghubitta Bittiya Sanstha Ltd.,SLBBL,api match 2083-06
 स्वेत गंगा हाइड्रोपावर एणड कन्सटसन लिमिटेड,Swet-Ganga Hydropower & Construction Limited,SGHC,api match 2083-06
+एनआइविएल सम्बृद्धि फण्ड,NIBL Samriddhi Fund -2,NIBSF2,api match 2083-04
+मिथिला लघुवित्त विकास बैंक लिमिटेड,Mithila Laghubitta Bittiya Sanstha Ltd.,MLBBL,api match 2083-04
+मुक्तिनाथ क्रषि कम्पनी लिमिटेड,Muktinath Krishi Company Limited,MKCL,api match 2083-04
+रिज लाइन इनर्जीर् लिमिटेड,Ridge Line Energy Limited,RLEL,api match 2083-04
+सुपर खुदी र्हाड्रोपावर लिमिटेड,Super Khudi Hydropower Limited,SKHL,api match 2083-04
+फर्स्ट माइक्रोफाइनान्स डेभलपमेन्ट बैंक लिमिटेड,First Micro Finance Laghubitta Bittiya Sanstha Limited,FMDBL,manual (old name)
+छिमेक लघुवित्त विकास बैंक लिमिटेड,Chhimek Laghubitta Bittiya Sanstha Limited,CBBL,manual (old name)
