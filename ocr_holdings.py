@@ -726,7 +726,11 @@ def company_candidates(text, limit=8, cutoff=45):
     for b, score, _ in process.extract(base, bases, scorer=fuzz.ratio, limit=limit, score_cutoff=cutoff):
         cands = [c for c in keys[b] if ("#P" in c[0]) == promoter] or keys[b]
         rn = re.search(r"#r\d+", sk).group()    # same letters, र count decides: NICL vs NRIC
-        v = next((v for k, v in cands if rn in k), cands[0][1])
+        k, v = next(((k, v) for k, v in cands if rn in k), cands[0])
+        if isinstance(names, E.Names) and k in names.alts:   # "महिला" or "महुली": the closer spelling
+            alt = names.best(k, t)
+            if alt[1] != v[1]:
+                v = (alt[0], alt[1], alt[2] or symbol_info().get(alt[1], ("", ""))[1])
         if hit and b == base:
             continue                             # the exact hit already chose among these
         if v[1] not in seen:
@@ -835,7 +839,7 @@ def match_row(txt, units_it, value_it, sector, ref):
     """Pick the company and its numbers together: name similarity, the sector heading the row
     sits under, and whether value / units agrees with that company's price elsewhere."""
     best = None
-    promoter = sector == "Promoter Shares" or bool(re.search(r"संस्थापक|प्रमोटर|प्रवर्द्धक", txt))
+    promoter = sector == "Promoter Shares" or bool(re.search(r"संस्थापक|सस्ंथापक|संथापक|प्रमोटर|प्रवर्द्धक", txt))
     pmap = name_index()[3]
     cands = company_candidates(txt)
     top = max((c[3] for c in cands), default=0)

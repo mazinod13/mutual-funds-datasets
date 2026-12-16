@@ -702,9 +702,9 @@ _FILLER = ("लिमिटेड", "लिमिटड", "लिमिटडे
 
 def skeleton(name):
     """Spelling-tolerant key for a Nepali company name."""
-    promoter = bool(re.search(r"संस्थापक|सस्ंथापक|प्रमोटर|प्रवर्द्धक|प्रबर्द्धक", name))
+    promoter = bool(re.search(r"संस्थापक|सस्ंथापक|संथापक|प्रमोटर|प्रवर्द्धक|प्रबर्द्धक", name))
     words = [w for w in re.split(r"[\s()]+", name) if w and w.strip(".-") not in _FILLER
-             and not re.search(r"संस्थापक|प्रमोटर|प्रवर्द्धक|प्रबर्द्धक|सेयर|शेयर", w)]
+             and not re.search(r"संस्थापक|सस्ंथापक|संथापक|प्रमोटर|प्रवर्द्धक|प्रबर्द्धक|सेयर|शेयर", w)]
     key = _SKEL_DROP.sub("", "".join(words)).translate(_SKEL_MAP)
     key = nep_digits_to_ascii(key)
     # र moves around in garbled text (reph / ra-phala order), so keep only how many there are:
