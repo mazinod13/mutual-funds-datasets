@@ -4,3 +4,4 @@ tessdata/
 
 ocr_models/cache/
 venv/
+output_temp/
