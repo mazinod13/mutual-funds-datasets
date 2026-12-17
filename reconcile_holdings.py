@@ -165,6 +165,18 @@ def main():
                         round(tv_o, 2), round(tv_a, 2), round(tv_o - tv_a, 2)])
         print(f"{sym:<9} {verdict}")
 
+    summary_path = OUT / "_reconciliation.xlsx"
+    if args.only and summary_path.exists():
+        # some funds only: keep the other funds' lines from the same month's summary
+        old = load_workbook(summary_path, read_only=True)
+        if f"Summary {month_label}" in old.sheetnames:
+            done = {s[0] for s in summary}
+            kept = [list(r) for r in old[f"Summary {month_label}"].iter_rows(min_row=2, values_only=True)
+                    if r and r[0] and r[0] not in done]
+            old.close()
+            order = {s: i for i, s in enumerate(FUNDS)}
+            summary = sorted(kept + summary, key=lambda s: order.get(s[0], len(order)))
+
     wb = Workbook()
     ws = wb.active
     ws.title = f"Summary {month_label}"
@@ -177,7 +189,7 @@ def main():
         ws.cell(ws.max_row, 2).fill = GREEN if s[1] == "RECONCILED" else RED
     for col, w in zip("ABCDEFGH", (10, 14, 70, 10, 10, 18, 18, 8)):
         ws.column_dimensions[col].width = w
-    wb.save(OUT / "_reconciliation.xlsx")
+    wb.save(summary_path)
     ok = sum(1 for s in summary if s[1] == "RECONCILED")
     print(f"\n{ok}/{len(summary)} funds reconciled -> {OUT / '_reconciliation.xlsx'}")
 
