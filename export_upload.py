@@ -47,7 +47,14 @@ SECTOR_FALLBACK = {
 
 
 def api_sectors():
-    """symbol -> the sector the API gives it most often, over every cached month."""
+    """symbol -> the sector the API gives it most often, over every cached month; for a symbol
+    with no cached API data, the sector column of company_names.csv (same sector names)."""
+    out = {}
+    if E.NAMES_CSV.exists():
+        with E.NAMES_CSV.open(encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                if r.get("symbol") and r.get("sector"):
+                    out.setdefault(r["symbol"], r["sector"])
     seen = collections.defaultdict(collections.Counter)
     for p in API_DIR.glob("*/*.json"):
         try:
@@ -58,7 +65,8 @@ def api_sectors():
             for h in holdings:
                 if h.get("symbol") and h.get("sector"):
                     seen[h["symbol"]][h["sector"]] += 1
-    return {s: c.most_common(1)[0][0] for s, c in seen.items()}
+    out.update({s: c.most_common(1)[0][0] for s, c in seen.items()})
+    return out
 
 
 def company_names():
@@ -96,6 +104,32 @@ def month_rows(fund_sym, path, label):
     return rows
 
 
+def fund_lines(fund_sym, label, rows, sectors, names):
+    """CSV lines for one fund: rows are (symbol, english, sector, units, value), debentures and
+    rows without a symbol already left out. A symbol listed twice becomes one line."""
+    merged = {}
+    for sym, eng, sector, units, value in rows:
+        m = merged.setdefault(sym, [eng, sector, 0, 0.0])
+        m[2] += units or 0
+        m[3] += value or 0
+    total = sum(m[3] for m in merged.values()) or 1
+    out = []
+    for sym in sorted(merged):
+        eng, sector, units, value = merged[sym]
+        company = names.get(sym) or re.sub(r"\s*\((Promoter)\)", r" \1", eng or "")
+        out.append([fund_sym, label, sym, company, sectors.get(sym) or SECTOR_FALLBACK.get(sector, sector),
+                    number(round(value / total * 100, 2)), number(units), number(value), "", ""])
+    return out
+
+
+def write_csv(path, lines):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(COLUMNS)
+        w.writerows(lines)
+
+
 def export(month_dir, sectors, names):
     label = f"{month_dir.split('_')[1]} {month_dir[:4]}"
     out_rows, skipped = [], []
@@ -105,27 +139,12 @@ def export(month_dir, sectors, names):
         if not rows:
             skipped.append(fund_sym)
             continue
-        merged = {}                                   # one line per symbol
-        for sym, eng, sector, units, value in rows:
-            m = merged.setdefault(sym, [eng, sector, 0, 0.0])
-            m[2] += units
-            m[3] += value
-        total = sum(m[3] for m in merged.values()) or 1
-        for sym in sorted(merged):
-            eng, sector, units, value = merged[sym]
-            company = names.get(sym) or re.sub(r"\s*\((Promoter)\)", r" \1", eng)
-            out_rows.append([fund_sym, label, sym, company,
-                             sectors.get(sym) or SECTOR_FALLBACK.get(sector, sector),
-                             number(round(value / total * 100, 2)), number(units), number(value), "", ""])
+        out_rows += fund_lines(fund_sym, label, rows, sectors, names)
     if not out_rows:
         return None, skipped
-    OUT_DIR.mkdir(exist_ok=True)
     month, year = label.split()
     p = OUT_DIR / f"{month.lower()}_{year}_holdings_upload.csv"
-    with p.open("w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(COLUMNS)
-        w.writerows(out_rows)
+    write_csv(p, out_rows)
     return p, skipped, len(out_rows), len({r[0] for r in out_rows})
 
 
