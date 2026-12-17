@@ -14,7 +14,9 @@ Stages (each is also a script of its own, for running or debugging one step):
     python -X utf8 run_pipeline.py                         # newest month the managers have published
     python -X utf8 run_pipeline.py --month "Mangsir 2083"
     python -X utf8 run_pipeline.py --month 2083-07_Kartik --skip-download
-    python -X utf8 run_pipeline.py --only NICBF,GSY        # some funds (the CSV still has every fund)
+    python -X utf8 run_pipeline.py --only csy --month "Kartik 2083"   # one fund, one month
+    python -X utf8 run_pipeline.py --only NICBF,GSY        # some funds, newest month
+                                                           # (the CSV still lists every fund that has data)
     python -X utf8 run_pipeline.py --no-api                # nothing from the API: raw OCR, no recon
 """
 import argparse
@@ -63,7 +65,7 @@ def stage(n, title, script, *args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--month", help='"Kartik 2083" or 2083-07_Kartik (default: the newest published)')
-    ap.add_argument("--only", help="comma-separated fund symbols")
+    ap.add_argument("--only", help="fund symbol(s), any case, comma-separated: csy or NICBF,GSY")
     ap.add_argument("--skip-download", action="store_true", help="use the reports already in reports/")
     ap.add_argument("--no-sharesansar", action="store_true", help="download from the managers' sites only")
     ap.add_argument("--no-api", action="store_true",
@@ -72,7 +74,14 @@ def main():
                     help="apply corrections/<month>.csv as it is instead of rebuilding it from the API")
     ap.add_argument("--reocr", action="store_true", help="ignore the OCR cache in reports/ocr/")
     args = ap.parse_args()
-    only = ["--only", args.only] if args.only else []
+    only = []
+    if args.only:
+        from extract_holdings import FUNDS
+        syms = [s.strip().upper() for s in args.only.split(",") if s.strip()]
+        unknown = [s for s in syms if s not in FUNDS]
+        if unknown:
+            sys.exit(f"unknown fund symbol(s): {', '.join(unknown)}\nknown: {', '.join(sorted(FUNDS))}")
+        only = ["--only", ",".join(syms)]
     month = month_folder(args.month) if args.month else None
 
     if args.skip_download:
