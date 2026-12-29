@@ -7,7 +7,7 @@ Each of the 47 funds publishes a monthly report listing every share it holds. Th
 text PDFs (many in the old Preeti font), scanned PDFs or JPG/PNG images, in Nepali, with a
 different layout for nearly every fund manager. The scripts here download them, read them
 (text parsing or OCR), match each Nepali company name to its NEPSE symbol, check the result against
-the totals printed in the report and against the funda API, and write one CSV per month.
+the totals printed in the report and against a reference holdings API, and write one CSV per month.
 
 ## Quick start
 
@@ -42,7 +42,7 @@ One row per fund and holding:
 | Month Year | Nepali (BS) month of the report, e.g. `Kartik 2083` |
 | symbol | NEPSE symbol of the holding |
 | Company | company name in English |
-| Sector | sector, using the funda API's sector names (`Hydro Power`, `Microcredit`, ...) |
+| Sector | sector, using the API's sector names (`Hydro Power`, `Microcredit`, ...) |
 | %Weight | the holding's share of the fund's listed holdings, in percent; sums to 100 per fund |
 | Qty | units held |
 | Amount(as published) | market value as printed in the report, in NPR |
@@ -88,10 +88,9 @@ has `--skip-download`, `--keep-corrections` and `--reocr`.
    is reduced to a spelling-tolerant key and matched against
    [ground_truths/nepse_companies.json](ground_truths/nepse_companies.json) and
    [company_names.csv](company_names.csv), with fuzzy matching for the rest.
-5. **Check against the API**. The funda API (`funda.aurasrp.com.np/api/mutual-funds/<SYM>`) has
-   holdings for most funds. OCR rows that differ from it are corrected from it, and the corrections
-   are listed in `corrections/<month>.csv`. Text-PDF rows are never changed; they are only compared
-   (`reconcile_holdings.py`).
+5. **Check against the API**. The reference API has holdings for most funds. OCR rows that differ
+   from it are corrected from it, and the corrections are listed in `corrections/<month>.csv`.
+   Text-PDF rows are never changed; they are only compared (`reconcile_holdings.py`).
 6. **Export** (`export_upload.py`): one CSV per month in the format above.
 
 ## Files
@@ -159,6 +158,6 @@ Then rerun the month and compare the counts of `fix` lines in its corrections fi
 
 ## Sources
 
-Reports come from the fund managers' websites and ShareSansar; the API is funda.aurasrp.com.np.
+Reports come from the fund managers' websites and ShareSansar.
 Requests identify themselves as `mutual-funds-data/1.0` and are spaced out. Nicasia Capital's site
 refuses automated requests, so its funds come from ShareSansar.
